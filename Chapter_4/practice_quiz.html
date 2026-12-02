@@ -14,6 +14,7 @@ let mode="practice",topic="All topics",pool=[],idx=0,answers={},wAnswers={},done
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 function fig(key){return key?'<div class="figure">'+d.diagrams[key]+'</div>':"";}
 function stopClock(){if(timer!==null)clearInterval(timer);timer=null;}
+function prioritizeUnseen(items,key,limit,randomize=true){let seen=[];try{seen=JSON.parse(localStorage.getItem(key)||"[]");if(!Array.isArray(seen))seen=[]}catch{}const normalize=q=>String(q.question??q.text??q.id).trim().toLowerCase().replace(/\s+/g," ");const unique=[...new Map(items.map(q=>[normalize(q),q])).values()];const history=new Set(seen);let fresh=unique.filter(q=>!history.has(normalize(q))),old=unique.filter(q=>history.has(normalize(q)));if(randomize){fresh=shuffle(fresh);old=shuffle(old)}const selected=[...fresh,...old].slice(0,limit);for(const q of selected)history.add(normalize(q));try{localStorage.setItem(key,JSON.stringify([...history]))}catch{}return selected}
 function shuffle(arr){const copy=[...arr];for(let i=copy.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[copy[i],copy[j]]=[copy[j],copy[i]];}return copy;}
 function count(){const n=pool.filter(q=>answers[q.id]!==undefined).length,ok=pool.filter(q=>answers[q.id]===q.key).length;
 $("answered").textContent=mode==="written"?"—":n;
@@ -32,7 +33,7 @@ function setMode(m){
 }
 function start(){
  stopClock();idx=0;answers={};wAnswers={};done=false;
- pool=mode==="written"?d.W:mode==="exam"?shuffle(d.Q).slice(0,10):d.Q.filter(x=>topic==="All topics"||x.category===topic);
+ pool=mode==="written"?d.W:mode==="exam"?prioritizeUnseen(d.Q,"physics101-ch4-seen-v1",10):d.Q.filter(x=>topic==="All topics"||x.category===topic);
  if(mode==="exam"){deadline=Date.now()+900000;timer=setInterval(()=>{count();if(Date.now()>=deadline)finish();},500);}
  render();
 }
