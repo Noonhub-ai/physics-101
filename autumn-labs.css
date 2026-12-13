@@ -14,3 +14,8 @@ button.secondary,.btn.secondary,.button.secondary,.ghost,.preset button,.presets
 input[type=range],input[type=checkbox],input[type=radio]{accent-color:#a64d24!important}input[type=number],select{background:#fffdf8!important;color:#392c27!important;border-color:#cdb299!important}
 .choice:not(.right):not(.wrong):not(.correct):not(.selected){background:#fffaf3!important;color:#392c27!important;border-color:#dfcbb6!important}.choice.selected{background:#f0d9bc!important;border-color:#8c403b!important}.progress{background:#ead8c4}.progress .bar{background:#697c4d}.icon{background:#f0d9bc!important;color:#8c403b!important}.launch,.card>a,.nav>a{color:#71382d!important}footer,.footer,.foot{color:#715b4d!important;border-color:#dfcbb6!important}
 @media(max-width:700px){.card>a,.nav>a{background:#f0d9bc!important}}
+/* Readable text on burgundy navigation and full-width laboratory headers. */
+body>header,.topbar,.coursebar,.top{color:#fff8ed!important;--muted:#f4dfcc;--ink:#fff8ed;--text:#fff8ed;--teal:#f7d8b5;--mint:#f7d8b5;--cyan:#f7d8b5}
+body>header h1,body>header h1 span,body>header h2,body>header h3,body>header p,body>header .sub,body>header .muted,body>header small,body>header .eyebrow,body>header .tag,body>header .number,.topbar .brand,.topbar .back,.coursebar .coursebrand,.coursebar .courseback,.top .brand{color:#fff8ed!important}
+body>header .eyebrow{color:#f5cda5!important}body>header .tag,body>header .pill{background:#fff0dc!important;color:#682d32!important;border-color:#f1d3b0!important}
+body>header a:hover,.topbar a:hover,.coursebar a:hover,.top a:hover{color:#ffd6aa!important}
