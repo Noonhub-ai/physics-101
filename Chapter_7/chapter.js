@@ -17,7 +17,8 @@ const cases=[null,
 ['Vertical lift','A motor lifts a 40 kg load vertically at constant speed. Find its speed using the mechanical output power.',['Power (W)',800,100,1600,50]],
 ['Inclined lift','A motor pulls a 100 kg load parallel to a smooth incline at constant speed. Find its speed.',['Power (W)',746,100,1500,1],['Angle (°)',40,10,80,1]]]
 let n=1
-function nav(g){$('tabs').innerHTML=[...groups,'Practice quiz'].map((s,i)=>'<button class="'+(g==i?'on':'')+'" onclick="'+(i==7?'quiz()':'lab('+sets[i][0]+')')+'">'+(i<7?i+1+' · ':'')+s+'</button>').join('')}
+function openTracks(){location.href='lab_01.html'}
+function nav(g){$('tabs').innerHTML=[...groups,'Practice quiz'].map((s,i)=>'<button class="'+(g==i?'on':'')+'" onclick="'+(i===0?'openTracks()':i==7?'quiz()':'lab('+sets[i][0]+')')+'">'+(i<7?i+1+' · ':'')+s+'</button>').join('')}
 function lab(i){window.scrollTo(0,0);n=i;let g=sets.findIndex(s=>s.includes(i)),[title,q,...controls]=cases[i];nav(g)
 $('app').innerHTML=`<nav>${sets[g].map(j=>'<button class="'+(j==i?'on':'')+'" onclick="lab('+j+')">Ex. '+j+' · '+cases[j][0]+'</button>').join('')}</nav><div class=grid><article><b>Example ${i} of 14</b><h2>${title}</h2><p>${q}</p><div id=fig></div>${controls.map(([l,v,min,max,step],j)=>`<label>${l}<output id=o${j}></output><input aria-label="${l}" id=v${j} type=range min=${min} max=${max} step=${step} value=${v} oninput="update()"></label>`).join('')}<button onclick="lab(n)">Reset to slides</button></article><article><b>Predict before calculating</b><p id=hint></p><details id=sol><summary>Show result & worked solution</summary><div id=steps></div></details><hr style="border:1px solid #f4ece3"><button onclick="n===14?quiz():lab(n+1)">${i==14?'Practice quiz':'Next example'} →</button></article></div>`;update()}
 function path(d,c='#553244'){return '<path d="'+d+'" fill="none" stroke="'+c+'" stroke-width="3"/>'}
