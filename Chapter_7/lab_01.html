@@ -1,5 +1,129 @@
-<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Physics 101 • Conservation of Energy</title>
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Frictionless Tracks | Chapter 7 · Physics 101</title>
+<link rel="stylesheet" href="../autumn-labs.css?v=1">
 <style>
-*{box-sizing:border-box}body{margin:0;background:#faf5ed;color:#332620;font:16px/1.55 system-ui}main{max-width:1050px;margin:auto;padding:20px}header{background:#582337;color:#fff9eb;padding:28px;border-radius:22px}small{font-weight:750;letter-spacing:1.6px;color:#ffce92}h1,h2{font-family:Georgia;margin:6px 0;line-height:1.13}h1{font-size:clamp(30px,5vw,49px)}button,select{font:inherit;color:inherit;background:white;padding:10px 14px;border:1px solid #decec1;border-radius:12px;cursor:pointer;max-width:100%}nav{display:flex;gap:7px;flex-wrap:wrap;margin:16px 0}button:hover,button.on{background:#853722;color:white}article{background:white;padding:20px;border:1px solid #ebdece;border-radius:18px;min-width:0}.grid{display:grid;grid-template-columns:1.25fr 1fr;gap:14px}svg{width:100%;display:block;background:#fff8ed;border-radius:14px;margin:16px 0;font:15px system-ui}label{display:block;margin:16px 0}input{width:100%;accent-color:#b34c22}b{color:#844123}output{float:right;font-weight:bold;color:#17645c}.answer{background:#e0f2ea;color:#15554f;font-size:19px;font-weight:bold;padding:14px;border-radius:12px;margin:12px 0}.step{padding:10px 0;border-bottom:1px solid #eee0cf}summary{cursor:pointer;font-weight:bold;color:#782939;padding:10px 0}.choice{width:100%;text-align:left;margin:4px 0}button:disabled{opacity:1;cursor:default}.good{background:#dbf1df!important;color:#165d40!important}.bad{background:#ffe3d9!important;color:#89302a!important}footer{margin:20px 0;color:#735e52;font-size:14px}@media(max-width:700px){main{padding:10px}.grid{display:block}article{margin-bottom:10px;padding:14px}nav button{font-size:14px;padding:9px}}
-</style><main><a style="color:#702e29;display:inline-block;margin-bottom:12px" href="./">← Chapter 7 laboratories</a><header><small>PHYSICS 101　 /　 CHAPTER 07</small><h1>Conservation of Energy</h1>Mechanical energy and power　·　g = 10 m/s²</header><nav id=tabs></nav><section id=app></section><footer>Dr. Najwa Al Bouzieh　·　Applied Science University　·　Figures are schematic. Calculations use unrounded values.</footer></main>
-<script src="chapter.js"></script><script>lab(1)</script></html>
+*{box-sizing:border-box}body{margin:0;font:16px/1.5 system-ui,sans-serif}main,nav{max-width:1050px;margin:auto;padding:16px}nav,.row{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}nav{font-size:14px;font-weight:700}a{text-decoration:none;font-weight:700}a:hover{text-decoration:underline}
+.lab-hero{background:#94442b;color:#fff8ed;padding:clamp(18px,3vw,30px);border-radius:20px}.lab-hero h1{color:#fff8ed!important;font-size:clamp(30px,5vw,48px);line-height:1.1;margin:8px 0}.lab-hero b{font-size:13px;letter-spacing:1.5px;color:#ffe4bd}
+.card,details{border:1px solid;border-radius:18px;margin:16px 0;padding:clamp(14px,2.4vw,24px)}h2,summary{font-size:clamp(19px,3vw,23px);line-height:1.35;margin:0;color:#71382d;font-weight:750}p{margin:9px 0}summary{cursor:pointer}button{font:inherit;font-weight:650;border-radius:11px;padding:9px 14px;min-height:44px;border:1px solid #bf9679;cursor:pointer;touch-action:manipulation}button.choice{background:#fffdf8;color:#683530}button.choice[aria-pressed=true],button.choice:hover{background:#682d32;color:white}button:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid #00746b;outline-offset:3px}
+.options{display:flex;gap:8px;flex-wrap:wrap}.options button{flex:auto}.feedback{font-weight:600;color:#4d612f;margin:10px 0 0}.feedback:empty{display:none}
+.grid{display:grid;grid-template-columns:1.65fr 1fr;gap:22px;margin-top:16px}.grid>*{min-width:0}svg{display:block;width:100%;background:#fff6e5;border:1px solid #e6ceb2;border-radius:14px;font:600 16px system-ui;fill:#51372c}.controls{padding:15px;border-radius:14px;background:#f6e9da}label{display:block;font-weight:650;margin-top:14px}output{float:right;padding:0 7px;border-radius:6px}input{display:block;width:100%;height:30px;margin:4px 0;accent-color:#94442b}.controls .options button{padding:7px;font-size:15px}
+#go{flex:1;background:#526344;border-color:#435336}.run{margin:10px 0}.read{font-variant-numeric:tabular-nums;font-weight:700}.energy{display:flex;overflow:hidden;border-radius:9px;background:#bc571f;height:14px;margin:9px 0}#potential{background:#246a69}.ug{color:#206664}.ke{color:#9a4115}.small,footer{font-size:14px;color:#674f42}.formula,.result{padding:12px;border-radius:10px;font-size:18px;font-weight:650;margin-top:12px}.mathline{border-bottom:1px solid #dcc5ac;padding:9px 0}footer{margin:22px 0}.links{margin-top:14px;gap:16px;justify-content:space-evenly}
+@media(max-width:730px){.grid{grid-template-columns:1fr;gap:12px}main,nav{padding:10px}nav{font-size:12px}.card{margin:12px 0}.row{gap:6px}.options button{font-size:14px;padding:8px}.read{font-size:14px}svg{font-size:18px}.controls{padding:12px}}
+.options button.choice.selected[aria-pressed=true]{background:#682d32!important;color:#fff!important;border-color:#682d32!important}
+</style></head><body>
+<header><nav><a href="../">PHYSICS 101 / LABS</a><a href="./">Chapter 7</a><a href="lab_02.html">Next lab →</a></nav></header>
+<main>
+<div class="lab-hero"><b>CHAPTER 7 · LABORATORY 01</b><h1>Frictionless tracks</h1>Does a steeper start mean a higher speed at the finish?</div>
+<section class="card"><h2>01 · Make a prediction</h2>
+<p>Two identical blocks slide from rest at A to B on frictionless tracks. The heights are the same for both paths. Which block has the greater <strong>speed at B</strong>?</p>
+<div class="options" id="predict"><button class="choice">Curved track</button><button class="choice">Straight ramp</button><button class="choice">Same speed</button></div>
+<p class="feedback" id="response" role="status"></p></section>
+<section class="card"><div class="row"><h2>02 · Try the experiment</h2><span class="small">g = 10 m/s²</span></div>
+<div class="grid"><div>
+<svg viewBox="0 0 440 264" role="img" aria-label="A block slides from A to B. The dashed line shows the other path.">
+<defs><pattern id="lines" width="36" height="36" patternUnits="userSpaceOnUse" y="20"><path d="M0 0H36" stroke="#eedcc6" stroke-width="2"/></pattern></defs>
+<rect width="440" height="264" fill="url(#lines)"/>
+<path d="M18 236H424" stroke="#987860" stroke-width="2"/>
+<text x="220" y="256" text-anchor="middle">Reference level · 0 m</text>
+<path id="rulers" stroke="#906c54" stroke-dasharray="4 4" fill="none" stroke-width="2"/>
+<path id="other" stroke="#ad947c" fill="none" stroke-dasharray="7 6" stroke-width="2.5"/>
+<path id="track" stroke="#246a69" fill="none" stroke-linecap="round" stroke-width="5"/>
+<g id="block"><rect x="-11" y="-25" width="22" height="22" rx="4" fill="#c75419" stroke="#8b3511" stroke-width="2"/><path d="M-5 -14H5m-4 -4 4 4-4 4" fill="none" stroke="white" stroke-width="2"/></g>
+<text id="at" x="9"></text><text id="bt" x="430" text-anchor="end"></text>
+<rect x="135" y="0" width="169" height="35" rx="10" fill="#f3dfc2"/><text x="220" y="23" text-anchor="middle" id="drop"></text>
+</svg>
+<div class="row run"><button id="go">▶ Release block</button><button class="choice" id="reset">↺ Back to A</button></div>
+<div class="row read"><span id="position"></span><span id="speed"></span></div>
+<div class="energy"><div id="potential"></div></div>
+<div class="row read"><span class="ug" id="ug"></span><span class="ke" id="ke"></span></div>
+<p class="small" id="total"></p>
+<div role="status" id="finish" class="feedback"></div>
+</div>
+<div class="controls"><strong>Choose a path</strong>
+<div class="options" id="paths"><button class="choice">Curved track</button><button class="choice">Straight ramp</button></div>
+<label>Height at A <output id="oa"></output><input id="a" type="range" min="5" max="20" value="12" aria-label="Height at A in metres"></label>
+<label>Height at B <output id="ob"></output><input id="b" type="range" min="0" max="11" value="4" aria-label="Height at B in metres"></label>
+<label>Mass <output id="om"></output><input id="m" type="range" min="1" max="8" value="2" aria-label="Mass in kilograms"></label>
+<p class="small">The solid line is your path. Switch paths without changing the heights, then release again.</p>
+</div></div></section>
+<section class="card"><h2>03 · Compare your results</h2>
+<p>Each run records the speed at B. Changing a height or the mass starts a new comparison.</p>
+<div class="row read"><span>Curved track</span><span id="curveSpeed">Ready to run</span></div>
+<div class="row read"><span>Straight ramp</span><span id="rampSpeed">Ready to run</span></div>
+<p id="compare" role="status" class="feedback"></p>
+<details><summary>Show the calculation step by step</summary>
+<p>Gravity converts potential energy into kinetic energy. The normal force is perpendicular to the motion and does no work.</p>
+<div id="steps"></div></details>
+<p><strong>Try changing the mass.</strong> Double it and repeat the run. Watch the energy values in joules and compare the final speed.</p>
+</section>
+<section class="card"><h2>04 · Worked examples</h2><p>Load the starting values from your lecture slides, then release the block or open the calculation above.</p>
+<div class="options"><button class="choice" id="ex1">Example 1 · Curved track</button><button class="choice" id="ex3">Example 3 · Straight ramp</button></div></section>
+<section class="card"><h2>05 · Quick check</h2><p>Move A and B up by 2 m each. The block still starts from rest. What happens to its speed at B?</p>
+<div class="options" id="test"><button class="choice">It increases</button><button class="choice">It decreases</button><button class="choice">It stays the same</button></div><p class="feedback" id="answer" role="status"></p></section>
+<div class="row links"><a href="./">← All labs</a><a href="practice_quiz.html">Practice quiz</a><a href="lab_02.html">Lab 2 · Pendulum →</a></div>
+<footer>Dr. Najwa Al Bouzieh · Applied Science University</footer></main>
+<script>
+const el=id=>document.getElementById(id), put=(id,t)=>el(id).textContent=t
+function select(id,index){[...el(id).children].forEach((b,i)=>{b.setAttribute('aria-pressed',i===index);b.classList.toggle('primary',i===index);b.classList.toggle('selected',i===index)})}
+function choices(id,fn){select(id,-1);[...el(id).children].forEach((b,i)=>b.onclick=()=>{select(id,i);fn(i)})}
+choices('predict',i=>put('response',i===2?'Correct. Try both paths and watch how the speed changes along the way.':'A steeper section changes how quickly the block gains speed. Run both paths and compare the finish speeds.'))
+choices('test',i=>put('answer',i===2?'Correct. The vertical drop is unchanged because (hₐ + 2) − (hᵦ + 2) = hₐ − hᵦ.':'Try again. Subtract the new heights. Does the vertical drop change?'))
+let A,B,M,H,path=0,frame=0,elapsed=0,times=[],runs=[],duration,playing=false
+const N=500,width=300/8
+const fall=u=>H*(path?u:u*(2-u))
+function draw(u){
+ const dh=fall(u),y=236-8*(A-dh),slope=H*(path?1:2*(1-u))/width
+ el('block').setAttribute('transform','translate('+(70+300*u)+' '+y+') rotate('+Math.atan(slope)*180/Math.PI+')')
+ put('position',(u===0?'A · ':u===1?'B · ':'')+'h = '+(A-dh).toFixed(1)+' m')
+ put('speed','v = '+Math.sqrt(20*dh).toFixed(2)+' m/s')
+ put('ug','Potential · '+(10*M*(A-dh)).toFixed(1)+' J')
+ put('ke','Kinetic · '+(10*M*dh).toFixed(1)+' J')
+ el('potential').style.width=100*(1-dh/A)+'%'
+}
+function reset(){
+ cancelAnimationFrame(frame);playing=false;elapsed=0;put('go','▶ Release block');put('finish','');draw(0)
+}
+function setup(clear=true){
+ A=+el('a').value;el('b').max=A-1;B=+el('b').value;M=+el('m').value;H=A-B
+ if(clear){runs=[];put('curveSpeed','Ready to run');put('rampSpeed','Ready to run');put('compare','')}
+ select('paths',path);put('oa',A+' m');put('ob',B+' m');put('om',M+' kg');put('drop','Drop = '+H+' m')
+ const y=236-A*8,z=236-B*8,tracks=['M70 '+y+' Q220 '+z+' 370 '+z,'M70 '+y+' L370 '+z]
+ el('track').setAttribute('d',tracks[path]);el('other').setAttribute('d',tracks[1-path])
+ el('rulers').setAttribute('d','M70 '+y+'V236 M370 '+z+'V236')
+ put('at','A · '+A+' m');put('bt','B · '+B+' m')
+ el('at').setAttribute('y',y-12);el('bt').setAttribute('y',z-30)
+ put('total','Total mechanical energy = '+10*M*A+' J throughout the run.')
+ el('steps').innerHTML='<div class="formula">Kₐ + Uₐ = Kᵦ + Uᵦ</div>'+['1. At A, the block starts from rest. Kₐ = 0','2. mghₐ = ½mvᵦ² + mghᵦ','3. Cancel m and rearrange.','vᵦ² = 2g(hₐ − hᵦ)','4. hₐ − hᵦ = '+A+' − '+B+' = '+H+' m','5. vᵦ = √(2 × 10 × '+H+') m/s'].map(t=>'<div class="mathline">'+t+'</div>').join('')+'<div class="result">vᵦ = '+Math.sqrt(20*H).toFixed(2)+' m/s</div>'
+ // Integrate dt = ds/v using u = r² to remove the singularity at release.
+ times=[0]
+ for(let j=1;j<=N;j++){let r=(j-.5)/N,u=r*r;times[j]=times[j-1]+2*r*Math.hypot(width,H*(path?1:2*(1-u)))/(N*Math.sqrt(20*fall(u)))}
+ duration=times[N];reset()
+}
+function complete(){
+ playing=false;elapsed=duration;draw(1);put('go','▶ Replay')
+ runs[path]=Math.sqrt(20*H).toFixed(2)+' m/s';put(path?'rampSpeed':'curveSpeed',runs[path])
+ const both=runs[0]&&runs[1]
+ put('finish',both?'Both paths finish at '+runs[path]+'.':'At B · '+runs[path]+'. Now try the '+(path?'curved track.':'straight ramp.'))
+ put('compare',both?'Same final speed! Both blocks lose '+10*M*H+' J of potential energy and gain that much kinetic energy.':'')
+}
+el('go').onclick=()=>{
+ if(playing){playing=false;cancelAnimationFrame(frame);put('go','▶ Resume');return}
+ if(elapsed>=duration)reset()
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches){complete();return}
+ playing=true;put('go','Ⅱ Pause');let start=performance.now()-elapsed*1000
+ function tick(now){
+ elapsed=Math.max(0,(now-start)/1000)
+ if(elapsed>=duration){complete();return}
+ let j=1;while(times[j]<elapsed)j++
+ draw(((j-1+(elapsed-times[j-1])/(times[j]-times[j-1]))/N)**2)
+ frame=requestAnimationFrame(tick)
+ }
+ frame=requestAnimationFrame(tick)
+}
+el('reset').onclick=reset
+choices('paths',i=>{path=i;setup(false)})
+for(const id of ['a','b','m'])el(id).oninput=()=>setup()
+function example(i){path=i;el('a').value=i?6:12;el('b').max=+el('a').value-1;el('b').value=i?0:4;el('m').value=i?1:2;setup();el('paths').closest('section').scrollIntoView()}
+el('ex1').onclick=()=>example(0);el('ex3').onclick=()=>example(1);setup()
+</script></body></html>
