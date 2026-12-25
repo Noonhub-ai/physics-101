@@ -128,8 +128,8 @@ function play(){
  // For a 1 m pendulum, sin(theta/2) = sin(theta0/2) cos(phase).
  // Advance the exact phase equation at one quarter speed.
  const rate=t=>Math.sqrt(10*(1-amp**2*Math.cos(t)**2))
- const dt=Math.min(0.05,Math.max(0,now-last)/1000)/4;last=now
- const next=reduced?end:phase+dt*rate(phase+dt*rate(phase)/2)
+ const dt=Math.min(5,Math.max(0,now-last)/1000)/4;last=now
+ let next=reduced?end:phase; const count=Math.max(1,Math.ceil(dt/0.01)),step=dt/count; for(let i=0;i<count&&!reduced;i++)next+=step*rate(next+step*rate(next)/2)
  if(phase<mid&&next>=mid){
  record()
  if(el('stop').checked||reduced){phase=mid;halt('B · Maximum speed. All the energy is kinetic.','▶ Continue to C');return}

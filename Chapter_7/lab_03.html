@@ -1,5 +1,164 @@
-<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Physics 101 • Conservation of Energy</title>
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vertical Loop | Chapter 7 · Physics 101</title>
+<link rel="stylesheet" href="../autumn-labs.css?v=1">
 <style>
-*{box-sizing:border-box}body{margin:0;background:#faf5ed;color:#332620;font:16px/1.55 system-ui}main{max-width:1050px;margin:auto;padding:20px}header{background:#582337;color:#fff9eb;padding:28px;border-radius:22px}small{font-weight:750;letter-spacing:1.6px;color:#ffce92}h1,h2{font-family:Georgia;margin:6px 0;line-height:1.13}h1{font-size:clamp(30px,5vw,49px)}button,select{font:inherit;color:inherit;background:white;padding:10px 14px;border:1px solid #decec1;border-radius:12px;cursor:pointer;max-width:100%}nav{display:flex;gap:7px;flex-wrap:wrap;margin:16px 0}button:hover,button.on{background:#853722;color:white}article{background:white;padding:20px;border:1px solid #ebdece;border-radius:18px;min-width:0}.grid{display:grid;grid-template-columns:1.25fr 1fr;gap:14px}svg{width:100%;display:block;background:#fff8ed;border-radius:14px;margin:16px 0;font:15px system-ui}label{display:block;margin:16px 0}input{width:100%;accent-color:#b34c22}b{color:#844123}output{float:right;font-weight:bold;color:#17645c}.answer{background:#e0f2ea;color:#15554f;font-size:19px;font-weight:bold;padding:14px;border-radius:12px;margin:12px 0}.step{padding:10px 0;border-bottom:1px solid #eee0cf}summary{cursor:pointer;font-weight:bold;color:#782939;padding:10px 0}.choice{width:100%;text-align:left;margin:4px 0}button:disabled{opacity:1;cursor:default}.good{background:#dbf1df!important;color:#165d40!important}.bad{background:#ffe3d9!important;color:#89302a!important}footer{margin:20px 0;color:#735e52;font-size:14px}@media(max-width:700px){main{padding:10px}.grid{display:block}article{margin-bottom:10px;padding:14px}nav button{font-size:14px;padding:9px}}
-</style><main><a style="color:#702e29;display:inline-block;margin-bottom:12px" href="./">← Chapter 7 laboratories</a><header><small>PHYSICS 101　 /　 CHAPTER 07</small><h1>Conservation of Energy</h1>Mechanical energy and power　·　g = 10 m/s²</header><nav id=tabs></nav><section id=app></section><footer>Dr. Najwa Al Bouzieh　·　Applied Science University　·　Figures are schematic. Calculations use unrounded values.</footer></main>
-<script src="chapter.js"></script><script>lab(4)</script></html>
+*{box-sizing:border-box}body{margin:0;font:16px/1.5 system-ui,sans-serif}main,nav{max-width:1050px;margin:auto;padding:16px}nav,.row{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}nav{font-size:14px;font-weight:700}a{text-decoration:none;font-weight:700}a:hover{text-decoration:underline}
+.lab-hero{background:#94442b;color:#fff8ed;padding:clamp(18px,3vw,30px);border-radius:20px}.lab-hero h1{color:#fff8ed!important;font-size:clamp(30px,5vw,48px);line-height:1.1;margin:8px 0}.lab-hero b{font-size:13px;letter-spacing:1.5px;color:#ffe4bd}
+.card,details{border:1px solid;border-radius:18px;margin:16px 0;padding:clamp(14px,2.4vw,24px)}h2,summary{font-size:clamp(19px,3vw,23px);line-height:1.35;margin:0;color:#71382d;font-weight:750}p{margin:9px 0}summary{cursor:pointer}button{font:inherit;font-weight:650;border-radius:11px;padding:9px 14px;min-height:44px;border:1px solid #bf9679;cursor:pointer;touch-action:manipulation}button.choice{background:#fffdf8;color:#683530}button.choice[aria-pressed=true],button.choice:hover{background:#682d32;color:white}button:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid #00746b;outline-offset:3px}
+.options{display:flex;gap:8px;flex-wrap:wrap}.options button{flex:auto}.feedback{font-weight:600;color:#4d612f;margin:10px 0 0}.feedback:empty{display:none}
+.grid{display:grid;grid-template-columns:1.65fr 1fr;gap:22px;margin-top:16px}.grid>*{min-width:0}svg{display:block;width:100%;background:#fff6e5;border:1px solid #e6ceb2;border-radius:14px;font:600 16px system-ui;fill:#51372c}.controls{padding:15px;border-radius:14px;background:#f6e9da}label{display:block;font-weight:650;margin-top:14px}output{float:right;padding:0 7px;border-radius:6px}input{display:block;width:100%;height:30px;margin:4px 0;accent-color:#94442b}.controls .options button{padding:7px;font-size:15px}
+#go{flex:1;background:#526344;border-color:#435336}.run{margin:10px 0}.read{font-variant-numeric:tabular-nums;font-weight:700}.energy{display:flex;overflow:hidden;border-radius:9px;background:#bc571f;height:14px;margin:9px 0}#potential{background:#246a69}.ug{color:#206664}.ke{color:#9a4115}.small,footer{font-size:14px;color:#674f42}.formula,.result{padding:12px;border-radius:10px;font-size:18px;font-weight:650;margin-top:12px}.mathline{border-bottom:1px solid #dcc5ac;padding:9px 0}footer{margin:22px 0}.links{margin-top:14px;gap:16px;justify-content:space-evenly}
+@media(max-width:730px){.grid{grid-template-columns:1fr;gap:12px}main,nav{padding:10px}nav{font-size:12px}.card{margin:12px 0}.row{gap:6px}.options button{font-size:14px;padding:8px}.read{font-size:14px}svg{font-size:18px}.controls{padding:12px}}
+.points button.choice.selected[aria-pressed=true],.options button.choice.selected[aria-pressed=true]{background:#682d32!important;color:#fff!important;border-color:#682d32!important}
+#go{background:#526344!important;color:white!important}#scene{font-size:17px}#label{min-height:1.5em}#dot{fill:#bf491f;stroke:#843119;stroke-width:2}.controls p{margin:14px 0}.controls button{width:100%}.result:empty{display:none}#hold{display:flex;gap:8px;align-items:center;font-weight:500}#stop{width:20px;height:20px;flex:none}.mathline{overflow-wrap:anywhere}.small{font-size:15px}.read{gap:6px}#challenge button{font-size:16px}
+.points{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:10px 0}.points button{padding:6px}.points span{display:block;font-size:14px}table{width:100%;border-collapse:collapse;text-align:center;font-variant-numeric:tabular-nums}th,td{padding:9px 3px;border-bottom:1px solid #decbb4}tr.current{background:#dce9db;font-weight:700}#scene{font-size:18px}.controls p{margin:9px 0} @media(max-width:460px){table{font-size:14px}.points button{padding:4px}} </style></head><body>
+<header><nav><a href="../">PHYSICS 101 / LABS</a><a href="./">Chapter 7</a><a href="lab_04.html">Next lab →</a></nav></header>
+<main>
+
+
+<div class="lab-hero"><b>CHAPTER 7 · LABORATORY 03</b><h1>The vertical loop</h1>How fast is the particle moving at the top?</div>
+<section class="card"><h2>01 · Make a prediction</h2>
+<p>A particle slides from rest at A on a smooth track. It goes through B at the bottom, C on the side and D at the top. Where is it fastest?</p>
+<div class="options" id="predict"><button class="choice">B · Bottom</button><button class="choice">C · Side</button><button class="choice">D · Top</button></div><p id="response" role="status" class="feedback"></p></section>
+<section class="card"><div class="row"><h2>02 · Follow the particle</h2><span class="small">R = 1 m　·　g = 10 m/s²</span></div>
+<div class="grid"><div>
+<svg id="scene" viewBox="0 0 440 314" role="img" aria-label="The ramp starts at A and curves down to B. The particle follows the inside of the loop counterclockwise past C on the right and D at the top.">
+<defs><pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse" y="272"><path d="M0 0H40" stroke="#ead6be" stroke-width="2"/></pattern></defs>
+<rect width="440" height="314" fill="url(#grid)"/>
+<path d="M24 272H418" stroke="#a08a75" stroke-dasharray="5 5" stroke-width="2"/>
+<path id="measure" fill="none" stroke="#ac592e" stroke-width="2"/>
+<text id="height" x="41" text-anchor="middle"></text>
+<path id="ramp" stroke="#246a69" stroke-width="5" fill="none" stroke-linecap="round"/>
+<circle cx="316" cy="232" r="40" fill="none" stroke="#246a69" stroke-width="5"/>
+<path d="M316 272V192M316 232H356" fill="none" stroke="#6c5644" stroke-width="1.7" stroke-dasharray="4 3"/>
+<circle cx="316" cy="232" r="3" fill="#6c5644"/>
+<text x="326" y="225">R</text>
+<g fill="#fffaf3" stroke="#246a69" stroke-width="2"><circle cx="76" id="origin" r="5"/><circle cx="316" cy="272" r="5"/><circle cx="356" cy="232" r="5"/><circle cx="316" cy="192" r="5"/></g>
+<g font-weight="bold"><text x="95" id="A">A</text><text x="310" y="301">B</text><text x="373" y="238">C</text><text x="310" y="173">D</text></g>
+<text x="23" y="301" font-size="16">Zero height at B</text>
+<circle id="dot" r="9" stroke="#8d3218" stroke-width="2"/>
+</svg>
+<div class="row run"><button id="go">▶ Release</button><button class="choice" id="reset">↺ Back to A</button></div>
+<div id="label" class="feedback" role="status"></div>
+<div class="row read"><span id="level"></span><span id="speed"></span></div>
+<div class="energy"><div id="potential"></div></div>
+<div class="row read"><span class="ug" id="ug"></span><span class="ke" id="ke"></span></div>
+<p id="total" class="small"></p>
+</div><div class="controls"><strong>Explore one point at a time</strong>
+<p>Select a point to see the particle there, or press Release to watch the motion.</p>
+<div class="points" id="points"><button class="choice">A<span id="ha"></span></button><button class="choice">B<span>0 m</span></button><button class="choice">C<span>1 m</span></button><button class="choice">D<span>2 m</span></button></div>
+<label>Release height <output id="oh"></output><input id="h" type="range" min="2.5" max="6" step="0.1" value="5" aria-label="Release height in metres"></label>
+<label id="hold"><input id="stop" type="checkbox" checked>Pause at each point</label>
+<p class="small">The animation plays at one quarter speed. Each pause keeps the speed reading visible. We use a 1 kg particle for the energy values.</p>
+<button class="choice" id="restore">Restore lecture values</button>
+</div></div></section>
+<section class="card"><h2>03 · Compare A, B, C and D</h2>
+<p>Measure each height from B. The side is one radius above B. The top is two radii above B.</p>
+<table><thead><tr><th>Point</th><th>Height<br>(m)</th><th>Drop from A<br>(m)</th><th>Speed<br>(m/s)</th></tr></thead><tbody id="rows"></tbody></table>
+<details><summary>Show the calculation step by step</summary>
+<p>Let H be the release height and h the height of the selected point.</p>
+<div class="mathline">1. The particle starts from rest. Its initial energy is mgH.</div>
+<div class="mathline">2. mgH = ½mv² + mgh</div><div class="mathline">3. mg(H − h) = ½mv²</div>
+<div class="mathline">4. Divide by m and solve for speed.</div><div class="formula">v = √[2g(H − h)]</div>
+<div id="steps"></div></details>
+<details><summary>Why is the minimum release height 2.5 m?</summary>
+<p>At the top, gravity and the track's normal force point toward the centre. To stay in contact, the particle needs enough speed.</p>
+<div class="mathline">mg + N = mv² / R</div>
+<div class="mathline">At the limiting speed, N = 0 and v² = gR.</div>
+<div class="mathline">2g(H − 2R) = gR</div>
+<div class="result">H = 2.5R = 2.5 m</div>
+<p>Below this height the particle cannot complete the loop while remaining on the track.</p></details></section>
+<section class="card"><h2>04 · Example 4 from your slides</h2>
+<p>Release the particle from rest at 5 m. The loop radius is 1 m. Find the speed at each labelled point.</p>
+<button id="demo">Run Example 4</button>
+<details><summary>Check the four speeds</summary>
+<div class="mathline">A · Released from rest, so v = 0 m/s.</div>
+<div class="mathline">B · √[20 × (5 − 0)] = 10.00 m/s</div>
+<div class="mathline">C · √[20 × (5 − 1)] ≈ 8.94 m/s</div>
+<div class="mathline">D · √[20 × (5 − 2)] ≈ 7.75 m/s</div>
+<p>The particle is still moving at D because it is 3 m below its release point.</p></details></section>
+<section class="card"><h2>05 · Quick check</h2>
+<p>As the particle comes down the left side, it passes the same height as C. How does its speed compare with its speed at C?</p>
+<div class="options" id="challenge"><button class="choice">Slower</button><button class="choice">Same speed</button><button class="choice">Faster</button></div>
+<p id="answer" role="status" class="feedback"></p></section>
+<div class="row links"><a href="lab_02.html">← Lab 2 · Pendulum</a><a href="practice_quiz.html">Practice quiz</a><a href="lab_04.html">Lab 4 · Friction →</a></div>
+<footer>Dr. Najwa Al Bouzieh · Applied Science University</footer></main>
+<script>
+
+const el=id=>document.getElementById(id),put=(id,t)=>el(id).textContent=t,attr=(id,k,v)=>el(id).setAttribute(k,v)
+function choose(id,feedback,options){
+ const buttons=[...el(id).children]
+ buttons.forEach((btn,i)=>{btn.onclick=()=>{buttons.forEach(b=>{b.classList.toggle('selected',btn===b);b.setAttribute('aria-pressed',btn===b)});put(feedback,options[i])}})
+}
+
+choose('predict','response',['Correct. B has the greatest vertical drop from A, so kinetic energy is greatest there.','C is still 1 m above B. Where would the particle have less potential energy?','The particle slows down as it climbs from B to D. Try the lowest point.'])
+choose('challenge','answer',['There is no friction. Compare the two heights.','Correct. The direction changes, but the same height gives the same kinetic energy and speed.','It gains speed after D, but at the height of C it has exactly the same potential energy as at C.'])
+let H,heights,time,points,route,playing,frame
+const speed=y=>Math.sqrt(Math.max(0,20*(H-y))),names='ABCDB'
+function draw(x,h,i=-1){
+ attr('dot','cx',x);attr('dot','cy',272-40*h)
+ put('level','Height · '+h.toFixed(2)+' m');put('speed','Speed · '+speed(h).toFixed(2)+' m/s')
+ el('potential').style.width=h/H*100+'%'
+ const U=Math.round(1000*h)
+ put('ug','Potential · '+(U/100).toFixed(2)+' J');put('ke','Kinetic · '+((Math.round(H*1000)-U)/100).toFixed(2)+' J')
+ for(let j=0;j<4;j++){
+ let active=j===(i===4?1:i),btn=el('points').children[j]
+ btn.classList.toggle('selected',active);btn.setAttribute('aria-pressed',active);el('rows').children[j].classList.toggle('current',active)
+ }
+}
+function jump(i){
+ cancelAnimationFrame(frame);playing=false;time=points[i]
+ draw([76,316,356,316,316][i],heights[i],i)
+ put('label',['A · Starts from rest.','B · Maximum speed at the bottom.','C · One radius above B.','D · Two radii above B. Still moving!','B · One complete loop. Same speed as before.'][i])
+ put('go',['▶ Release','▶ Continue to C','▶ Continue to D','▶ Finish loop','▶ Replay'][i])
+}
+function setup(){
+ H=+el('h').value;heights=[H,0,1,2,0]
+ const y=272-40*H
+ attr('ramp','d','M76 '+y+' Q196 272 316 272');attr('origin','cy',y);attr('A','y',y-6)
+ attr('measure','d','M41 '+y+'V272 M34 '+y+'h14 M34 272h14')
+ attr('height','y',y-10);put('height',H.toFixed(1)+' m');put('oh',H.toFixed(1)+' m');put('ha',H+' m')
+ put('total','Total mechanical energy = '+(10*H).toFixed(2)+' J')
+ el('rows').innerHTML=heights.slice(0,4).map((h,i)=>'<tr><th>'+names[i]+'</th><td>'+h.toFixed(1)+'</td><td>'+(H-h).toFixed(1)+'</td><td>'+speed(h).toFixed(2)+'</td></tr>').join('')
+ el('steps').innerHTML=heights.slice(0,4).map((h,i)=>'<div class="mathline">'+names[i]+' · √[20 × ('+H+' − '+h+')] ≈ '+speed(h).toFixed(2)+' m/s</div>').join('')
+ // Time along the smooth ramp and loop follows dt = ds/v.
+ // u = r² removes the initial zero-speed singularity.
+ route=[[0,76,H]];points=[0];let t=0,N=600
+ for(let j=1;j<=N;j++){
+ let r=(j-.5)/N,u=r*r
+ t+=2*r*Math.hypot(6,2*H*(1-u))/(N*Math.sqrt(20*H*u*(2-u)))
+ u=(j/N)**2;route.push([t,76+240*u,H*(1-u)**2])
+ }
+ points.push(t)
+ const step=Math.PI/(2*N)
+ for(let j=1;j<=4*N;j++){
+ t+=step/speed(1-Math.cos((j-.5)*step))
+ route.push([t,316+40*Math.sin(j*step),1-Math.cos(j*step)])
+ if(j===N||j===2*N||j===4*N)points.push(t)
+ }
+ jump(0)
+}
+function play(){
+ if(playing){cancelAnimationFrame(frame);playing=false;put('go','▶ Resume');put('label','Animation paused.');return}
+ if(time>=points[4])jump(0)
+ const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches
+ let next=points.findIndex(t=>t>time),start=performance.now()-4000*time
+ if(reduced){jump(next);return}
+ playing=true;put('go','Ⅱ Pause');put('label','Follow the height and speed readings.')
+ function tick(now){
+ time=Math.max(time,(now-start)/4000)
+ while(time>=points[next]){if(next===4||el('stop').checked){jump(next);return}next++}
+ let lo=0,hi=route.length-1
+ while(hi-lo>1){let j=(hi+lo)>>1;if(route[j][0]<=time)lo=j;else hi=j}
+ let [t,x,y]=route[lo],[T,X,Y]=route[hi],f=(time-t)/(T-t)
+ draw(x+(X-x)*f,y+(Y-y)*f);frame=requestAnimationFrame(tick)
+ }
+ frame=requestAnimationFrame(tick)
+}
+function restore(){el('h').value=5;el('stop').checked=true;setup()}
+el('go').onclick=play;el('reset').onclick=()=>jump(0);el('h').oninput=setup;el('restore').onclick=restore
+el('demo').onclick=()=>{restore();el('scene').scrollIntoView({block:'center'});play()}
+;[...el('points').children].forEach((btn,i)=>btn.onclick=()=>jump(i))
+setup()
+</script></body></html>
