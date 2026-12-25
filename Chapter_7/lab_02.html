@@ -1,5 +1,146 @@
-<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Physics 101 • Conservation of Energy</title>
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pendulum | Chapter 7 · Physics 101</title>
+<link rel="stylesheet" href="../autumn-labs.css?v=1">
 <style>
-*{box-sizing:border-box}body{margin:0;background:#faf5ed;color:#332620;font:16px/1.55 system-ui}main{max-width:1050px;margin:auto;padding:20px}header{background:#582337;color:#fff9eb;padding:28px;border-radius:22px}small{font-weight:750;letter-spacing:1.6px;color:#ffce92}h1,h2{font-family:Georgia;margin:6px 0;line-height:1.13}h1{font-size:clamp(30px,5vw,49px)}button,select{font:inherit;color:inherit;background:white;padding:10px 14px;border:1px solid #decec1;border-radius:12px;cursor:pointer;max-width:100%}nav{display:flex;gap:7px;flex-wrap:wrap;margin:16px 0}button:hover,button.on{background:#853722;color:white}article{background:white;padding:20px;border:1px solid #ebdece;border-radius:18px;min-width:0}.grid{display:grid;grid-template-columns:1.25fr 1fr;gap:14px}svg{width:100%;display:block;background:#fff8ed;border-radius:14px;margin:16px 0;font:15px system-ui}label{display:block;margin:16px 0}input{width:100%;accent-color:#b34c22}b{color:#844123}output{float:right;font-weight:bold;color:#17645c}.answer{background:#e0f2ea;color:#15554f;font-size:19px;font-weight:bold;padding:14px;border-radius:12px;margin:12px 0}.step{padding:10px 0;border-bottom:1px solid #eee0cf}summary{cursor:pointer;font-weight:bold;color:#782939;padding:10px 0}.choice{width:100%;text-align:left;margin:4px 0}button:disabled{opacity:1;cursor:default}.good{background:#dbf1df!important;color:#165d40!important}.bad{background:#ffe3d9!important;color:#89302a!important}footer{margin:20px 0;color:#735e52;font-size:14px}@media(max-width:700px){main{padding:10px}.grid{display:block}article{margin-bottom:10px;padding:14px}nav button{font-size:14px;padding:9px}}
-</style><main><a style="color:#702e29;display:inline-block;margin-bottom:12px" href="./">← Chapter 7 laboratories</a><header><small>PHYSICS 101　 /　 CHAPTER 07</small><h1>Conservation of Energy</h1>Mechanical energy and power　·　g = 10 m/s²</header><nav id=tabs></nav><section id=app></section><footer>Dr. Najwa Al Bouzieh　·　Applied Science University　·　Figures are schematic. Calculations use unrounded values.</footer></main>
-<script src="chapter.js"></script><script>lab(2)</script></html>
+*{box-sizing:border-box}body{margin:0;font:16px/1.5 system-ui,sans-serif}main,nav{max-width:1050px;margin:auto;padding:16px}nav,.row{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}nav{font-size:14px;font-weight:700}a{text-decoration:none;font-weight:700}a:hover{text-decoration:underline}
+.lab-hero{background:#94442b;color:#fff8ed;padding:clamp(18px,3vw,30px);border-radius:20px}.lab-hero h1{color:#fff8ed!important;font-size:clamp(30px,5vw,48px);line-height:1.1;margin:8px 0}.lab-hero b{font-size:13px;letter-spacing:1.5px;color:#ffe4bd}
+.card,details{border:1px solid;border-radius:18px;margin:16px 0;padding:clamp(14px,2.4vw,24px)}h2,summary{font-size:clamp(19px,3vw,23px);line-height:1.35;margin:0;color:#71382d;font-weight:750}p{margin:9px 0}summary{cursor:pointer}button{font:inherit;font-weight:650;border-radius:11px;padding:9px 14px;min-height:44px;border:1px solid #bf9679;cursor:pointer;touch-action:manipulation}button.choice{background:#fffdf8;color:#683530}button.choice[aria-pressed=true],button.choice:hover{background:#682d32;color:white}button:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid #00746b;outline-offset:3px}
+.options{display:flex;gap:8px;flex-wrap:wrap}.options button{flex:auto}.feedback{font-weight:600;color:#4d612f;margin:10px 0 0}.feedback:empty{display:none}
+.grid{display:grid;grid-template-columns:1.65fr 1fr;gap:22px;margin-top:16px}.grid>*{min-width:0}svg{display:block;width:100%;background:#fff6e5;border:1px solid #e6ceb2;border-radius:14px;font:600 16px system-ui;fill:#51372c}.controls{padding:15px;border-radius:14px;background:#f6e9da}label{display:block;font-weight:650;margin-top:14px}output{float:right;padding:0 7px;border-radius:6px}input{display:block;width:100%;height:30px;margin:4px 0;accent-color:#94442b}.controls .options button{padding:7px;font-size:15px}
+#go{flex:1;background:#526344;border-color:#435336}.run{margin:10px 0}.read{font-variant-numeric:tabular-nums;font-weight:700}.energy{display:flex;overflow:hidden;border-radius:9px;background:#bc571f;height:14px;margin:9px 0}#potential{background:#246a69}.ug{color:#206664}.ke{color:#9a4115}.small,footer{font-size:14px;color:#674f42}.formula,.result{padding:12px;border-radius:10px;font-size:18px;font-weight:650;margin-top:12px}.mathline{border-bottom:1px solid #dcc5ac;padding:9px 0}footer{margin:22px 0}.links{margin-top:14px;gap:16px;justify-content:space-evenly}
+@media(max-width:730px){.grid{grid-template-columns:1fr;gap:12px}main,nav{padding:10px}nav{font-size:12px}.card{margin:12px 0}.row{gap:6px}.options button{font-size:14px;padding:8px}.read{font-size:14px}svg{font-size:18px}.controls{padding:12px}}
+.options button.choice.selected[aria-pressed=true]{background:#682d32!important;color:#fff!important;border-color:#682d32!important}
+#go{background:#526344!important;color:white!important}#scene{font-size:17px}#label{min-height:1.5em}#dot{fill:#bf491f;stroke:#843119;stroke-width:2}.controls p{margin:14px 0}.controls button{width:100%}.result:empty{display:none}#hold{display:flex;gap:8px;align-items:center;font-weight:500}#stop{width:20px;height:20px;flex:none}.mathline{overflow-wrap:anywhere}.small{font-size:15px}.read{gap:6px}#challenge button{font-size:16px}
+</style></head><body>
+<header><nav><a href="../">PHYSICS 101 / LABS</a><a href="./">Chapter 7</a><a href="lab_03.html">Next lab →</a></nav></header>
+<main>
+
+<div class="lab-hero"><b>CHAPTER 7 · LABORATORY 02</b><h1>The pendulum</h1>Where is the bob moving fastest?</div>
+<section class="card"><h2>01 · Make a prediction</h2>
+<p>Release the bob from rest at A. It swings through B and rises to C. Ignore air resistance and friction at the pivot.</p>
+<div class="options" id="predict"><button class="choice">A · Release</button><button class="choice">B · Bottom</button><button class="choice">C · Far side</button></div><p id="response" role="status" class="feedback"></p></section>
+<section class="card"><div class="row"><h2>02 · Watch the swing</h2><span class="small">L = 1 m　·　g = 10 m/s²</span></div>
+<div class="grid"><div>
+<svg id="scene" viewBox="0 0 440 283" role="img" aria-label="The pendulum swings from A on the right through B at the bottom to C on the left. The vertical marker measures the release height above B.">
+<defs><pattern id="grid" width="34" height="34" patternUnits="userSpaceOnUse" y="214"><path d="M0 0H34" stroke="#eedbc3" stroke-width="1.5"/></pattern></defs>
+<rect width="440" height="283" fill="url(#grid)"/>
+<path d="M150 29H242" stroke="#663b32" stroke-width="9" stroke-linecap="round"/>
+<path d="M196 29V214H418" fill="none" stroke="#9e7f66" stroke-width="1.7" stroke-dasharray="5 5"/>
+<path id="guide" stroke="#936447" stroke-width="1.6" stroke-dasharray="5 4" fill="none"/>
+<path id="arc" stroke="#28756d" stroke-width="3" fill="none" stroke-dasharray="5 5"/>
+<path id="height" stroke="#a14623" fill="none" stroke-width="2.5"/>
+<g fill="#fff4df" stroke="#28756d" stroke-width="2"><circle id="a" r="6"/><circle cx="196" cy="214" r="6"/><circle id="c" r="6"/></g>
+<path id="cord" stroke="#493434" stroke-width="3"/>
+<circle cx="196" cy="29" r="6" fill="#d19752" stroke="#60392b" stroke-width="2"/>
+<g text-anchor="middle" font-weight="750"><text id="A">A</text><text id="C">C</text><text x="196" y="247">B</text><text x="406" id="hTag" fill="#973d22">h</text></g>
+<text x="426" y="246" text-anchor="end" fill="#795138" font-size="15">Zero height</text>
+<circle id="dot" r="12"/>
+</svg>
+<div class="row run"><button id="go">▶ Release bob</button><button class="choice" id="reset">↺ Back to A</button></div>
+<div id="label" class="feedback" role="status"></div>
+<div class="row read"><span id="level"></span><span id="speed"></span></div>
+<div class="energy"><div id="potential"></div></div>
+<div class="row read"><span class="ug" id="ug"></span><span class="ke" id="ke"></span></div>
+<p id="total" class="small"></p></div>
+<div class="controls"><strong>Change one thing at a time</strong>
+<label>Release height h <output id="oh"></output><input id="h" type="range" min="5" max="90" step="5" value="20" aria-label="Release height in centimetres"></label>
+<p class="small">Measure h vertically from the level of B to the level of A. The cord length stays at 1 m.</p>
+<label>Mass <output id="om"></output><input id="m" type="range" min="1" max="8" value="2" aria-label="Mass in kilograms"></label>
+<label id="hold"><input id="stop" type="checkbox" checked>Pause the animation at B</label>
+<p class="small">The swing plays at one quarter speed. Pausing freezes the picture while the speed reading shows how fast the bob is moving.</p>
+<button id="restore" class="choice">Restore lecture values</button></div></div></section>
+<section class="card"><h2>03 · Try a heavier bob</h2><p>Run the pendulum once. Then change only the mass and release it again. Compare the two readings at B.</p>
+<div id="runs" class="read" aria-live="polite">Waiting for the first swing.</div><p class="feedback" id="finding"></p>
+<details><summary>Show the calculation for this swing</summary>
+<p>The cord pulls perpendicular to the motion, so tension does no work. Mechanical energy stays constant.</p>
+<div class="formula">K<sub>A</sub> + U<sub>A</sub> = K<sub>B</sub> + U<sub>B</sub></div>
+<div class="mathline">1. At A, the bob starts from rest. K<sub>A</sub> = 0.</div>
+<div class="mathline">2. At B, the height is zero. U<sub>B</sub> = 0.</div>
+<div class="mathline">3. mgh = ½mv<sub>B</sub>²</div>
+<div class="mathline">4. Cancel m on both sides. v<sub>B</sub>² = 2gh.</div>
+<div class="mathline" id="sub"></div><div class="result" id="result"></div></details></section>
+<section class="card"><h2>04 · Example 2 from your slides</h2>
+<p>A 2 kg bob hangs from a 1 m cord. It starts from rest at A and reaches B at 2 m/s. How high above B was it released?</p>
+<details><summary>Find the release height</summary>
+<div class="mathline">1. mgh = ½mv<sub>B</sub>²</div>
+<div class="mathline">2. gh = ½v<sub>B</sub>²</div>
+<div class="mathline">3. h = v<sub>B</sub>² / (2g)</div>
+<div class="mathline">4. h = 2² / (2 × 10) m</div>
+<div class="result">h = 0.20 m = 20 cm</div>
+<p>The bob drops 20 cm vertically. The cord is still 1 m long.</p>
+<button id="demo">Watch this example</button></details></section>
+<section class="card"><h2>05 · Quick check</h2><p>Raise the release height from 20 cm to 80 cm. What happens to the speed at B?</p>
+<div id="challenge" class="options"><button class="choice">It stays the same</button><button class="choice">It doubles</button><button class="choice">It quadruples</button></div>
+<p class="feedback" id="answer" role="status"></p></section>
+<div class="row links"><a href="lab_01.html">← Lab 1 · Tracks</a><a href="practice_quiz.html">Practice quiz</a><a href="lab_03.html">Lab 3 · Vertical loop →</a></div>
+<footer>Dr. Najwa Al Bouzieh · Applied Science University</footer></main>
+<script>
+const el=id=>document.getElementById(id),put=(id,t)=>el(id).textContent=t,attr=(id,k,v)=>el(id).setAttribute(k,v)
+function choose(id,feedback,options){
+ const buttons=[...el(id).children]
+ buttons.forEach((btn,i)=>{btn.onclick=()=>{buttons.forEach(b=>{b.classList.toggle('selected',btn===b);b.setAttribute('aria-pressed',btn===b)});put(feedback,options[i])}})
+}
+choose('predict','response',['At A the bob has just been released. Its speed is zero. Watch what happens on the way down.','Correct. At B the bob has converted all its initial gravitational potential energy into kinetic energy.','At C the bob reverses direction. Its speed is zero at that instant. Try again.'])
+choose('challenge','answer',['A larger drop transfers more energy into motion. Try 80 cm in the experiment.','Correct. Four times the drop gives twice the speed, from 2 m/s to 4 m/s.','The kinetic energy quadruples, but it depends on speed squared. What is the square root of four?'])
+let H,M,amp,E,phase=0,playing=false,frame,historyB=[]
+const mid=Math.PI/2,end=Math.PI
+function draw(){
+ const y=H*Math.cos(phase)**2,x=Math.sqrt(y*(2-y))*(phase>mid?-1:1)
+ const X=196+185*x,Y=214-185*y
+ attr('cord','d','M196 29L'+X+' '+Y);attr('dot','cx',X);attr('dot','cy',Y)
+ put('level','Height · '+y.toFixed(2)+' m');put('speed','Speed · '+Math.sqrt(Math.max(0,20*(H-y))).toFixed(2)+' m/s')
+ el('potential').style.width=100*y/H+'%'
+ const cents=Math.round(1000*M*y)
+ put('ug','Potential · '+(cents/100).toFixed(2)+' J');put('ke','Kinetic · '+((Math.round(E*100)-cents)/100).toFixed(2)+' J')
+}
+function reset(){
+ cancelAnimationFrame(frame);playing=false;phase=0;put('go','▶ Release bob');put('label','A · Released from rest');draw()
+}
+function setup(){
+ const newH=+el('h').value/100
+ if(newH!==H){historyB=[];put('runs','Waiting for the first swing.');put('finding','')}
+ H=newH;M=+el('m').value;E=M*10*H;amp=Math.sqrt(H/2)
+ const dx=185*Math.sqrt(H*(2-H)),Y=214-185*H
+ for(const [s,x] of [['A',196+dx],['C',196-dx]]){
+ attr(s.toLowerCase(),'cx',x);attr(s.toLowerCase(),'cy',Y);attr(s,'x',x);attr(s,'y',Y-19)}
+ attr('guide','d','M'+(196+dx)+' '+Y+'H418')
+ attr('arc','d','M'+(196+dx)+' '+Y+'A185 185 0 0 1 '+(196-dx)+' '+Y)
+ attr('height','d','M393 '+Y+'V214M389 '+Y+'h8M389 214h8')
+ attr('hTag','y',(Y+214)/2+5)
+ put('oh',el('h').value+' cm');put('om',M+' kg');put('total','Total mechanical energy = '+E.toFixed(2)+' J throughout the swing.')
+ put('sub','5. h = '+H.toFixed(2)+' m. Take the square root of 2 × 10 × '+H.toFixed(2)+'.')
+ put('result','Speed at B = '+Math.sqrt(20*H).toFixed(2)+' m/s')
+ reset()
+}
+function record(){
+ historyB=historyB.filter(r=>r.mass!==M).slice(-1);historyB.push({mass:M,energy:E})
+ el('runs').innerHTML=historyB.map(r=>'<div class="mathline row"><span>'+r.mass+' kg</span><span>'+Math.sqrt(20*H).toFixed(2)+' m/s</span><span>K = '+r.energy.toFixed(2)+' J</span></div>').join('')
+ put('finding',historyB.length===2?'Same height, same speed. The heavier bob has more kinetic energy.':'Try another mass at the same height.')
+}
+function halt(msg,action){playing=false;put('label',msg);put('go',action);draw()}
+function play(){
+ if(playing){cancelAnimationFrame(frame);halt('Animation paused','▶ Resume');return}
+ if(phase===end)reset()
+ let last=performance.now()
+ const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches
+ function tick(now){
+ // For a 1 m pendulum, sin(theta/2) = sin(theta0/2) cos(phase).
+ // Advance the exact phase equation at one quarter speed.
+ const rate=t=>Math.sqrt(10*(1-amp**2*Math.cos(t)**2))
+ const dt=Math.min(0.05,Math.max(0,now-last)/1000)/4;last=now
+ const next=reduced?end:phase+dt*rate(phase+dt*rate(phase)/2)
+ if(phase<mid&&next>=mid){
+ record()
+ if(el('stop').checked||reduced){phase=mid;halt('B · Maximum speed. All the energy is kinetic.','▶ Continue to C');return}
+ }
+ if(next>=end){phase=end;halt('C · Back at the release height. The bob would now swing back.','▶ Replay');return}
+ phase=next;draw();frame=requestAnimationFrame(tick)
+ }
+ playing=true;put('go','Ⅱ Pause');put('label','Watch the energy bar.');frame=requestAnimationFrame(tick)
+}
+function restore(){el('h').value=20;el('m').value=2;el('stop').checked=true;H=null;setup()}
+el('go').onclick=play;el('restore').onclick=restore;el('reset').onclick=reset
+el('demo').onclick=()=>{restore();el('scene').scrollIntoView({block:'center'});play()}
+el('h').oninput=el('m').oninput=setup;setup()
+</script></body></html>
