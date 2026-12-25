@@ -1,5 +1,173 @@
-<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Physics 101 • Conservation of Energy</title>
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Energy and Friction | Chapter 7 · Physics 101</title>
+<link rel="stylesheet" href="../autumn-labs.css?v=1">
 <style>
-*{box-sizing:border-box}body{margin:0;background:#faf5ed;color:#332620;font:16px/1.55 system-ui}main{max-width:1050px;margin:auto;padding:20px}header{background:#582337;color:#fff9eb;padding:28px;border-radius:22px}small{font-weight:750;letter-spacing:1.6px;color:#ffce92}h1,h2{font-family:Georgia;margin:6px 0;line-height:1.13}h1{font-size:clamp(30px,5vw,49px)}button,select{font:inherit;color:inherit;background:white;padding:10px 14px;border:1px solid #decec1;border-radius:12px;cursor:pointer;max-width:100%}nav{display:flex;gap:7px;flex-wrap:wrap;margin:16px 0}button:hover,button.on{background:#853722;color:white}article{background:white;padding:20px;border:1px solid #ebdece;border-radius:18px;min-width:0}.grid{display:grid;grid-template-columns:1.25fr 1fr;gap:14px}svg{width:100%;display:block;background:#fff8ed;border-radius:14px;margin:16px 0;font:15px system-ui}label{display:block;margin:16px 0}input{width:100%;accent-color:#b34c22}b{color:#844123}output{float:right;font-weight:bold;color:#17645c}.answer{background:#e0f2ea;color:#15554f;font-size:19px;font-weight:bold;padding:14px;border-radius:12px;margin:12px 0}.step{padding:10px 0;border-bottom:1px solid #eee0cf}summary{cursor:pointer;font-weight:bold;color:#782939;padding:10px 0}.choice{width:100%;text-align:left;margin:4px 0}button:disabled{opacity:1;cursor:default}.good{background:#dbf1df!important;color:#165d40!important}.bad{background:#ffe3d9!important;color:#89302a!important}footer{margin:20px 0;color:#735e52;font-size:14px}@media(max-width:700px){main{padding:10px}.grid{display:block}article{margin-bottom:10px;padding:14px}nav button{font-size:14px;padding:9px}}
-</style><main><a style="color:#702e29;display:inline-block;margin-bottom:12px" href="./">← Chapter 7 laboratories</a><header><small>PHYSICS 101　 /　 CHAPTER 07</small><h1>Conservation of Energy</h1>Mechanical energy and power　·　g = 10 m/s²</header><nav id=tabs></nav><section id=app></section><footer>Dr. Najwa Al Bouzieh　·　Applied Science University　·　Figures are schematic. Calculations use unrounded values.</footer></main>
-<script src="chapter.js"></script><script>lab(5)</script></html>
+*{box-sizing:border-box}body{margin:0;font:16px/1.5 system-ui,sans-serif}main,nav{max-width:1050px;margin:auto;padding:16px}nav,.row{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}nav{font-size:14px;font-weight:700}a{text-decoration:none;font-weight:700}a:hover{text-decoration:underline}
+.lab-hero{background:#94442b;color:#fff8ed;padding:clamp(18px,3vw,30px);border-radius:20px}.lab-hero h1{color:#fff8ed!important;font-size:clamp(30px,5vw,48px);line-height:1.1;margin:8px 0}.lab-hero b{font-size:13px;letter-spacing:1.5px;color:#ffe4bd}
+.card,details{border:1px solid;border-radius:18px;margin:16px 0;padding:clamp(14px,2.4vw,24px)}h2,summary{font-size:clamp(19px,3vw,23px);line-height:1.35;margin:0;color:#71382d;font-weight:750}p{margin:9px 0}summary{cursor:pointer}button{font:inherit;font-weight:650;border-radius:11px;padding:9px 14px;min-height:44px;border:1px solid #bf9679;cursor:pointer;touch-action:manipulation}button.choice{background:#fffdf8;color:#683530}button.choice[aria-pressed=true],button.choice:hover{background:#682d32;color:white}button:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid #00746b;outline-offset:3px}
+.options{display:flex;gap:8px;flex-wrap:wrap}.options button{flex:auto}.feedback{font-weight:600;color:#4d612f;margin:10px 0 0}.feedback:empty{display:none}
+.grid{display:grid;grid-template-columns:1.65fr 1fr;gap:22px;margin-top:16px}.grid>*{min-width:0}svg{display:block;width:100%;background:#fff6e5;border:1px solid #e6ceb2;border-radius:14px;font:600 16px system-ui;fill:#51372c}.controls{padding:15px;border-radius:14px;background:#f6e9da}label{display:block;font-weight:650;margin-top:14px}output{float:right;padding:0 7px;border-radius:6px}input{display:block;width:100%;height:30px;margin:4px 0;accent-color:#94442b}.controls .options button{padding:7px;font-size:15px}
+#go{flex:1;background:#526344;border-color:#435336}.run{margin:10px 0}.read{font-variant-numeric:tabular-nums;font-weight:700}.energy{display:flex;overflow:hidden;border-radius:9px;background:#bc571f;height:14px;margin:9px 0}#potential{background:#246a69}.ug{color:#206664}.ke{color:#9a4115}.small,footer{font-size:14px;color:#674f42}.formula,.result{padding:12px;border-radius:10px;font-size:18px;font-weight:650;margin-top:12px}.mathline{border-bottom:1px solid #dcc5ac;padding:9px 0}footer{margin:22px 0}.links{margin-top:14px;gap:16px;justify-content:space-evenly}
+@media(max-width:730px){.grid{grid-template-columns:1fr;gap:12px}main,nav{padding:10px}nav{font-size:12px}.card{margin:12px 0}.row{gap:6px}.options button{font-size:14px;padding:8px}.read{font-size:14px}svg{font-size:18px}.controls{padding:12px}}
+.points button.choice.selected[aria-pressed=true],.options button.choice.selected[aria-pressed=true]{background:#682d32!important;color:#fff!important;border-color:#682d32!important}
+#go{background:#526344!important;color:white!important}#scene{font-size:17px}#label{min-height:1.5em}#dot{fill:#bf491f;stroke:#843119;stroke-width:2}.controls p{margin:14px 0}.controls button{width:100%}.result:empty{display:none}#hold{display:flex;gap:8px;align-items:center;font-weight:500}#stop{width:20px;height:20px;flex:none}.mathline{overflow-wrap:anywhere}.small{font-size:15px}.read{gap:6px}#challenge button{font-size:16px}
+.points{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:10px 0}.points button{padding:6px}.points span{display:block;font-size:14px}table{width:100%;border-collapse:collapse;text-align:center;font-variant-numeric:tabular-nums}th,td{padding:9px 3px;border-bottom:1px solid #decbb4}tr.current{background:#dce9db;font-weight:700}#scene{font-size:18px}.controls p{margin:9px 0} @media(max-width:460px){table{font-size:14px}.points button{padding:4px}} #modes{margin-top:15px}#modes button{flex:1 1 130px}#modes small{display:block;font-size:13px}#thermal{background:#775277}.heat{color:#70436f}.energy{background:#bc571f}#potential,#thermal{flex:none}.legend{display:flex;justify-content:space-between;gap:5px;text-align:center;font-size:15px}.legend strong{display:block;font-variant-numeric:tabular-nums}.legend div{flex:1}#scene{font-size:19px}.roughText{color:#983b19}.controls .options button{width:auto}.row.run button{padding:10px}.row.run{flex-wrap:wrap}#label{min-height:3em}#notes{line-height:1.6}.controls [hidden]{display:none}#modeNote{margin-bottom:0}#question{max-width:800px}#demo{margin-top:10px}@media(max-width:500px){#modes button{flex:1 1 0;padding:8px 3px;font-size:13px}#modes{gap:4px}.legend{font-size:13px}.options button{min-width:0}.row.run button{font-size:14px}} </style></head><body>
+<header><nav><a href="../">PHYSICS 101 / LABS</a><a href="./">Chapter 7</a><a href="lab_05.html">Next lab →</a></nav></header>
+<main>
+
+
+
+<div class="lab-hero"><b>CHAPTER 7 · LABORATORY 04</b><h1>Energy and friction</h1>What changes when the rough surface moves from the ramp to the floor?</div>
+<div class="options" id="modes" aria-label="Choose an experiment">
+<button class="choice"><small>Example 5</small>Compare</button>
+<button class="choice"><small>Example 6</small>Rough floor</button>
+<button class="choice"><small>Example 7</small>Rough ramp</button></div>
+<section class="card"><h2>01 · Make a prediction</h2><p id="question"></p>
+<div id="predict" class="options"></div><p id="response" role="status" class="feedback"></p></section>
+<section class="card"><div class="row"><h2>02 · Follow the block</h2><span class="small">g = 10 m/s²</span></div>
+<p id="modeNote"></p>
+<div class="grid"><div>
+<svg id="scene" viewBox="0 0 440 258" role="img" aria-label="Ramp with labelled height and surface type">
+<defs><pattern id="grid" width="30" height="30" patternUnits="userSpaceOnUse"><path d="M0 0H30" fill="none" stroke="#eedcc6" stroke-width="1.5"/></pattern></defs>
+<rect width="440" height="258" fill="url(#grid)"/>
+<g id="track"></g>
+<g id="block"><rect x="-13" y="-31" width="26" height="26" rx="4" fill="#682d32"/><path d="M-7 -18H7M2 -23L7 -18 2 -13" fill="none" stroke="white" stroke-width="2.4"/></g>
+</svg>
+<div class="row run"><button id="go">▶ Start</button><button id="reset" class="choice">↺ Back to A</button></div>
+<div id="label" class="feedback" role="status"></div>
+<div class="row read"><span id="distance"></span><span id="speed"></span></div>
+<div class="energy"><div id="potential"></div><div style="flex:1"></div><div id="thermal"></div></div>
+<div class="legend"><div class="ug">Potential<strong id="u"></strong></div><div class="ke">Kinetic<strong id="k"></strong></div><div class="heat">Thermal gain<strong id="q"></strong></div></div>
+<p class="small" id="total"></p></div>
+<div class="controls"><strong id="controlTitle"></strong>
+<div id="surface"><div class="options"><button class="choice">Smooth</button><button class="choice">Rough</button></div></div>
+<label id="speedControl">Initial speed <output id="ov"></output><input id="v" type="range" min="0" max="10" step=".5" value="5" aria-label="Initial speed in metres per second"></label>
+<label id="frictionControl"><span id="forceName"></span> <output id="of"></output><input id="f" type="range" aria-label="Friction setting"></label>
+<p id="notes"></p>
+<p class="small">The diagram is schematic. The animation pauses at B for a reading.</p>
+<button id="restore" class="choice">Restore lecture values</button></div>
+</div></section>
+<section class="card"><h2>03 · Explain the result</h2>
+<div id="compare"></div>
+<p id="explain"></p>
+<details><summary>Calculate with my settings</summary><div id="live"></div></details><details><summary>Where does the energy go?</summary>
+<p>Mechanical energy is kinetic energy plus potential energy. On a rough section, friction transfers some of that energy to thermal energy in the block and track.</p>
+<div class="formula">Δ(K + U) = −f<sub>k</sub> d</div><p>Here d is the distance travelled on the rough section. The thermal energy gain is positive, +f<sub>k</sub> d.</p></details>
+</section>
+<section class="card"><h2 id="example"></h2><p id="problem"></p>
+<details id="solution"><summary>Show the solution step by step</summary><div id="steps"></div></details>
+<button id="demo" class="choice">Run the lecture example</button></section>
+<section class="card"><h2>05 · Quick check</h2>
+<p>A block slides down a smooth ramp and stops on a rough floor. If the coefficient of kinetic friction on the floor doubles, what happens to the stopping distance?</p>
+<div id="challenge" class="options"><button class="choice">It halves</button><button class="choice">It stays the same</button><button class="choice">It doubles</button></div><p class="feedback" id="answer" role="status"></p></section>
+<div class="row links"><a href="lab_03.html">← Lab 3 · Loop</a><a href="practice_quiz.html">Practice quiz</a><a href="lab_05.html">Lab 5 · Springs →</a></div>
+<footer>Dr. Najwa Al Bouzieh · Applied Science University</footer></main>
+<script>
+
+
+const el=id=>document.getElementById(id),put=(id,t)=>el(id).textContent=t,attr=(id,k,v)=>el(id).setAttribute(k,v)
+function choose(id,feedback,options){
+ const buttons=[...el(id).children]
+ buttons.forEach((btn,i)=>{btn.onclick=()=>{buttons.forEach(b=>{b.classList.toggle('selected',btn===b);b.setAttribute('aria-pressed',btn===b)});put(feedback,options[i])}})
+}
+
+
+const fmt=x=>Number(x.toFixed(3)),speed=x=>x.toFixed(2)+' m/s'
+const cases=[
+ ['A 2 kg block slides down a ramp 30 m long and 20 m high. For the same initial speed, which surface gives a greater speed at B?',['Smooth ramp','Rough ramp','Same speed'],['Correct. The smooth ramp transfers no energy to heating.','Friction opposes the motion. Which ramp leaves more kinetic energy at B?','The drop is the same, but only one ramp has friction.']],
+ ['A block slides from rest down a smooth ramp. It then crosses a rough floor. Where does mechanical energy decrease?',['On the ramp','On the floor','On both'],['Gravity changes potential energy into kinetic energy on the smooth ramp. Try again.','Correct. Friction acts only between B and C.','Look for the striped section. Only that part has friction.']],
+ ['A block slides down a rough ramp onto a smooth floor. What happens to its speed from B to C?',['It decreases','It stays constant','It increases'],['Friction ends at B. What horizontal force would slow the block?','Correct. On the smooth floor, the net horizontal force is zero.','The height stays constant and no force pushes the block forward.']]]
+choose('challenge','answer',['Correct. Doubling the friction force halves the distance needed to remove the same kinetic energy.','The incoming energy stays the same, but the friction force changes.','A stronger opposing force stops the block sooner.'])
+let mode,rough,m,h,L,F,mu,v0,K0,E,KB,vB,D,T1,T2,t,running,frame,records
+const mark=(box,index)=>[...box.children].forEach((b,i)=>{b.setAttribute('aria-pressed',i===index);b.classList.toggle('selected',i===index)})
+function selectMode(i){
+ mode=i;rough=true;records=[];mark(el('modes'),i)
+ const [prompt,answers,hints]=cases[i];put('question',prompt);put('response','')
+ el('predict').innerHTML=answers.map(x=>'<button class="choice">'+x+'</button>').join('');choose('predict','response',hints)
+ el('solution').open=false
+ el('surface').hidden=el('speedControl').hidden=!!i
+ const f=el('f');f.min=i?(i===1?.1:.05):1;f.max=i?(i===1?.8:.55):12;f.step=i?.05:.5;f.value=i?.3:2;el('v').value=5
+ put('forceName',i?'Kinetic friction μₖ':'Friction force');attr('f','aria-label',i?'Coefficient of kinetic friction':'Friction force in newtons')
+ put('controlTitle',['Choose a surface','Adjust floor friction','Adjust ramp friction'][i])
+ put('modeNote',['Compare the same ramp with and without friction.','A to B is smooth. From B, the block slides until it stops at C.','Friction acts only from A to B. Watch the speed on the smooth floor.'][i])
+ put('example','04 · Example '+(5+i)+' from your slides')
+ put('problem',['A 2 kg block starts at 5 m/s. Compare its speed at B for a smooth ramp and a ramp with 2 N of friction.','A 3 kg block starts from rest at a height of 0.60 m. If μₖ = 0.30 on the floor, how far does it slide after B?','A 3 kg block slides from rest down a 30° ramp of height 0.50 m with μₖ = 0.30. Find its speed at C on the smooth floor.'][i])
+ setup()
+}
+function line(d,color,width=2,dash=''){return '<path d="'+d+'" stroke="'+color+'" stroke-width="'+width+'" fill="none" stroke-dasharray="'+dash+'"/>'}
+function text(x,y,s,color='#51372c'){return '<text x="'+x+'" y="'+y+'" fill="'+color+'" text-anchor="middle">'+s+'</text>'}
+function surface(d,r){return line(d,r?'#a0411a':'#246a69',8)+(r?line(d,'#ffd9a6',5,'3 7'):'')}
+let bx,by,cx,angle
+function diagram(){
+ bx=mode?224:354;by=mode?151:222;cx=mode===1?bx+185*D/6:410
+ angle=Math.atan2(by-56,bx-76)*180/Math.PI
+ const R=mode===2||(!mode&&rough),color=R?'#953911':'#19625f'
+ let s=line('M76 56V'+by+'H'+bx,'#967155',1.8,'5 5')+text(38,(56+by)/2+6,h+' m')+surface('M76 56L'+bx+' '+by,R)+text(51,42,'A')+text(bx,by+29,'B')
+ s+=text(mode?264:292,47,R?'Rough ramp':'Smooth ramp',color)
+ if(!mode)s+=text(278,78,'30 m along ramp')+text(189,by-16,'20 m vertical drop')
+ else{
+ s+=surface('M224 151H422',mode===1)+text(327,96,mode===1?'Rough floor':'Smooth floor',mode===1?'#953911':'#19625f')
+ if(mode===2)s+=text(155,145,'30°')+text(410,180,'C')+text(221,228,'B to C · constant speed')
+ else s+=line('M224 188V200 M224 194H'+cx+' M'+cx+' 188V200','#894422')+text(cx,222,'C')+text(127,229,'BC = stopping distance')
+ }
+ el('track').innerHTML=s;attr('scene','aria-label',el('modeNote').textContent+' Vertical drop '+h+' metres.')
+}
+function setup(){
+ m=mode?3:2;h=[20,.6,.5][mode];L=[30,1.2,1][mode];mu=+el('f').value;v0=mode?0:+el('v').value
+ F=mode?mu*m*10*(mode===2?Math.cos(Math.PI/6):1):rough?mu:0
+ K0=.5*m*v0*v0;E=K0+m*10*h;KB=E-(mode===1?0:F*L);vB=Math.sqrt(2*KB/m)
+ D=mode===1?KB/F:mode===2?1:0;T1=2*L/(v0+vB);T2=D*(mode===1?2:1)/vB
+ mark(el('surface').firstElementChild,rough?1:0);el('frictionControl').hidden=!mode&&!rough
+ put('of',mode?mu.toFixed(2):mu+' N');put('ov',v0+' m/s')
+ put('notes',[rough?'The block loses mechanical energy along the full 30 m ramp.':'No friction acts. All the initial mechanical energy stays mechanical.','The 3 kg block starts from rest. On the floor, the normal force equals the weight.','The 3 kg block starts sliding from rest. On the 30° ramp the normal force is mg cos 30°.'][mode])
+ put('total','Potential + kinetic + thermal gain = '+fmt(E)+' J')
+ put('explain',['Gravity depends on the 20 m drop. Friction acts over the 30 m path.','Try increasing μₖ. The speed at B stays the same, but the block stops closer to B.','From B to C, neither the height nor the kinetic energy changes.'][mode])
+ const steps=mode===0?['Initial kinetic energy = ½ × 2 × 5² = 25 J','Potential energy at A = 2 × 10 × 20 = 400 J','Smooth ramp · K at B = 25 + 400 = 425 J','v = √(2 × 425 / 2) ≈ 20.62 m/s','Rough ramp · friction work = −2 × 30 = −60 J','K at B = 425 − 60 = 365 J','v = √(2 × 365 / 2) ≈ 19.10 m/s']:mode===1?['K at B = mgh = 3 × 10 × 0.60 = 18 J','Friction force = μₖmg = 0.30 × 3 × 10 = 9 N','K at C = 0 J','0 − 18 = −9d','d = 18 / 9 = 2.00 m']:['Ramp length = 0.50 / sin 30° = 1.00 m','Friction force = 0.30 × 3 × 10 × cos 30° ≈ 7.79 N','Initial potential energy = 3 × 10 × 0.50 = 15 J','K at B = 15 − 7.794… × 1 ≈ 7.21 J','v at B = √(2K / 3) ≈ 2.19 m/s','v at C = v at B ≈ 2.19 m/s']
+ el('steps').innerHTML=steps.map((s,i)=>'<div class="mathline">'+(i+1)+'. '+s+'</div>').join('')
+ const live=mode===0?['K at A = ½ × 2 × '+v0+'² = '+fmt(K0)+' J','U at A = 2 × 10 × 20 = 400 J','Friction work = −'+F+' × 30 = '+fmt(-F*30)+' J','K at B = '+fmt(E)+' − '+fmt(F*L)+' = '+fmt(KB)+' J','v at B = √(2 × '+fmt(KB)+' / 2) ≈ '+speed(vB)]:mode===1?['K at B = mgh = 18 J','Friction force = '+mu+' × 30 = '+fmt(F)+' N','d = 18 / '+fmt(F)+' ≈ '+D.toFixed(2)+' m']:['Ramp length = 0.50 / sin 30° = 1 m','Friction force = '+mu+' × 30 × cos 30° ≈ '+fmt(F)+' N','K at B = 15 − '+fmt(F)+' × 1 ≈ '+fmt(KB)+' J','v at B = √(2K / 3) ≈ '+speed(vB),'v at C = v at B']
+ el('live').innerHTML=live.map(s=>'<div class="mathline">'+s+'</div>').join('')
+ diagram();compare();reset()
+}
+function compare(){
+ el('compare').innerHTML=mode===0?['Smooth','Rough'].map((name,i)=>'<div class="row mathline"><b>'+name+'</b><span>'+(records[i]||'Run to measure')+'</span></div>').join(''):records.length?records.map(x=>'<div class="mathline">'+x+'</div>').join(''):'Run the experiment to record a result.'
+}
+function record(){
+ if(mode===0)records[+rough]=speed(vB)
+ else{const s='μₖ = '+mu.toFixed(2)+' · '+(mode===1?'BC = '+D.toFixed(2)+' m':'B and C · '+speed(vB));records=records.filter(x=>x!==s).slice(-1).concat(s)}
+ compare()
+}
+function draw(){
+ const onRamp=t<T1,frac=Math.min(1,t/T1),r=(v0*T1*frac+(vB-v0)*T1*frac*frac/2)/L
+ const u=T2?Math.max(0,(t-T1)/T2):0,p=mode===1?u*(2-u):u
+ const x=onRamp?76+(bx-76)*r:bx+(cx-bx)*p,y=onRamp?56+(by-56)*r:by
+ attr('block','transform','translate('+x+' '+y+') rotate('+(onRamp||!mode?angle:0)+')')
+ const U=onRamp?m*10*h*(1-r):0,d=mode===1?D*p:L*(onRamp?r:1),Q=F*d,K=Math.max(0,E-U-Q)
+ put('distance',(onRamp||!mode?'AB · '+(L*r).toFixed(2)+' m':mode===1?'BC · '+(D*p).toFixed(2)+' m':'Smooth floor'))
+ put('speed','v = '+speed(Math.sqrt(2*K/m)))
+ el('potential').style.width=100*U/E+'%';el('thermal').style.width=100*Q/E+'%'
+ for(const [id,v] of [['u',U],['k',K],['q',Q]])put(id,v.toFixed(2)+' J')
+}
+function reset(){cancelAnimationFrame(frame);running=false;t=0;put('label','A · '+(v0?'Starts at '+speed(v0):'Starts from rest'));put('go','▶ Start');draw()}
+function play(){
+ if(running){cancelAnimationFrame(frame);running=false;put('go','▶ Resume');put('label','Animation paused.');return}
+ if(t>=T1+T2)reset()
+ const first=t<T1,end=first?T1:T1+T2,start=t,duration=(end-start)*[1350,3800,3000][mode],begin=performance.now()
+ running=true;put('go','Ⅱ Pause');put('label',first?'Moving from A to B.':'Moving from B to C.')
+ function tick(now){
+ const f=matchMedia('(prefers-reduced-motion: reduce)').matches?1:Math.max(0,Math.min(1,(now-begin)/duration))
+ t=f===1?end:start+(end-start)*f;draw()
+ if(f<1){frame=requestAnimationFrame(tick);return}
+ running=false
+ if(first&&mode){put('label','B · '+speed(vB)+'. '+(mode===1?'Friction begins here.':'Friction ends here.'));put('go','▶ Continue to C')}
+ else{record();put('label',mode===0?'B · '+speed(vB)+'. Try the other surface.':mode===1?'C · Stopped after '+D.toFixed(2)+' m on the floor.':'C · Still moving at '+speed(vB)+'.');put('go','▶ Replay')}
+ }
+ frame=requestAnimationFrame(tick)
+}
+;[...el('modes').children].forEach((btn,i)=>btn.onclick=()=>selectMode(i))
+;[...el('surface').firstElementChild.children].forEach((btn,i)=>btn.onclick=()=>{rough=!!i;setup()})
+el('v').oninput=()=>{records=[];setup()};el('f').oninput=()=>{if(!mode)records[1]=null;setup()}
+el('go').onclick=play;el('reset').onclick=reset;el('restore').onclick=()=>selectMode(mode)
+el('demo').onclick=()=>{selectMode(mode);el('scene').scrollIntoView({block:'center'});play()}
+selectMode(0)
+</script></body></html>
