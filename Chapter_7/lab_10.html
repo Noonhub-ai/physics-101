@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Beat the Clock | Chapter 7 · Physics 101</title>
+<link rel="stylesheet" href="../autumn-labs.css?v=1">
+<style>
+*{box-sizing:border-box}body{margin:0;font:16px/1.5 system-ui,sans-serif}main,nav{max-width:1050px;margin:auto;padding:16px}nav,.row{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}nav{font-size:14px;font-weight:700}a{text-decoration:none;font-weight:700}a:hover{text-decoration:underline}
+.lab-hero{background:#94442b;color:#fff8ed;padding:clamp(18px,3vw,30px);border-radius:20px}.lab-hero h1{color:#fff8ed!important;font-size:clamp(30px,5vw,48px);line-height:1.1;margin:8px 0}.lab-hero b{font-size:13px;letter-spacing:1.5px;color:#ffe4bd}
+.card,details{border:1px solid;border-radius:18px;margin:16px 0;padding:clamp(14px,2.4vw,24px)}h2,summary{font-size:clamp(19px,3vw,23px);line-height:1.35;margin:0;color:#71382d;font-weight:750}p{margin:9px 0}summary{cursor:pointer}button{font:inherit;font-weight:650;border-radius:11px;padding:9px 14px;min-height:44px;border:1px solid #bf9679;cursor:pointer;touch-action:manipulation}button.choice{background:#fffdf8;color:#683530}button.choice[aria-pressed=true],button.choice:hover{background:#682d32;color:white}button:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid #00746b;outline-offset:3px}
+.options{display:flex;gap:8px;flex-wrap:wrap}.options button{flex:auto}.feedback{font-weight:600;color:#4d612f;margin:10px 0 0}.feedback:empty{display:none}
+.grid{display:grid;grid-template-columns:1.65fr 1fr;gap:22px;margin-top:16px}.grid>*{min-width:0}svg{display:block;width:100%;background:#fff6e5;border:1px solid #e6ceb2;border-radius:14px;font:600 16px system-ui;fill:#51372c}.controls{padding:15px;border-radius:14px;background:#f6e9da}label{display:block;font-weight:650;margin-top:14px}output{float:right;padding:0 7px;border-radius:6px}input{display:block;width:100%;height:30px;margin:4px 0;accent-color:#94442b}.controls .options button{padding:7px;font-size:15px}
+#go{flex:1;background:#526344;border-color:#435336}.run{margin:10px 0}.read{font-variant-numeric:tabular-nums;font-weight:700}.energy{display:flex;overflow:hidden;border-radius:9px;background:#bc571f;height:14px;margin:9px 0}#potential{background:#246a69}.ug{color:#206664}.ke{color:#9a4115}.small,footer{font-size:14px;color:#674f42}.formula,.result{padding:12px;border-radius:10px;font-size:18px;font-weight:650;margin-top:12px}.mathline{border-bottom:1px solid #dcc5ac;padding:9px 0}footer{margin:22px 0}.links{margin-top:14px;gap:16px;justify-content:space-evenly}
+@media(max-width:730px){.grid{grid-template-columns:1fr;gap:12px}main,nav{padding:10px}nav{font-size:12px}.card{margin:12px 0}.row{gap:6px}.options button{font-size:14px;padding:8px}.read{font-size:14px}svg{font-size:18px}.controls{padding:12px}}
+.points button.choice.selected[aria-pressed=true],.options button.choice.selected[aria-pressed=true]{background:#682d32!important;color:#fff!important;border-color:#682d32!important}
+#go{background:#526344!important;color:white!important}#scene{font-size:17px}#label{min-height:1.5em}#dot{fill:#bf491f;stroke:#843119;stroke-width:2}.controls p{margin:14px 0}.controls button{width:100%}.result:empty{display:none}#hold{display:flex;gap:8px;align-items:center;font-weight:500}#stop{width:20px;height:20px;flex:none}.mathline{overflow-wrap:anywhere}.small{font-size:15px}.read{gap:6px}#challenge button{font-size:16px}
+.points{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:10px 0}.points button{padding:6px}.points span{display:block;font-size:14px}table{width:100%;border-collapse:collapse;text-align:center;font-variant-numeric:tabular-nums}th,td{padding:9px 3px;border-bottom:1px solid #decbb4}tr.current{background:#dce9db;font-weight:700}#scene{font-size:18px}.controls p{margin:9px 0} @media(max-width:460px){table{font-size:14px}.points button{padding:4px}} #modes{margin-top:15px}#modes button{flex:1 1 130px}#modes small{display:block;font-size:13px}#thermal{background:#775277}.heat{color:#70436f}.energy{background:#bc571f}#potential,#thermal{flex:none}.legend{display:flex;justify-content:space-between;gap:5px;text-align:center;font-size:15px}.legend strong{display:block;font-variant-numeric:tabular-nums}.legend div{flex:1}#scene{font-size:19px}.roughText{color:#983b19}.controls .options button{width:auto}.row.run button{padding:10px}.row.run{flex-wrap:wrap}#label{min-height:3em}#notes{line-height:1.6}.controls [hidden]{display:none}#modeNote{margin-bottom:0}#question{max-width:800px}#demo{margin-top:10px}@media(max-width:500px){#modes button{flex:1 1 0;padding:8px 3px;font-size:13px}#modes{gap:4px}.legend{font-size:13px}.options button{min-width:0}.row.run button{font-size:14px}} #springBar{background:#775277}#thermal{background:#986420}#stages{margin:12px 0}#stages button{padding:8px 6px;font-size:14px}.legend{flex-wrap:wrap}.legend div{min-width:65px}#label{margin:8px 0}#scene{font-size:18px}#rule{font-weight:650;margin:9px 0}#status{min-height:1.5em}#problem{max-width:760px}.controls output{font-size:15px}#readings{margin-top:10px}#summary{margin-top:8px}#energyTotal{margin-bottom:0}#units{font-size:14px}@media(max-width:400px){#stages button{font-size:13px}.controls label{font-size:15px}} #scene{font-size:17px}#modes button{flex:1 1 0}#modes{gap:8px}.readings{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}.readings div{padding:10px;border-radius:10px;background:#f5e6d4;text-align:center;font-size:14px}.readings strong{display:block;color:#6c3033;font-size:18px;font-variant-numeric:tabular-nums}.controls label{clear:both}.controls output{background:none!important}#timeline{margin:0}#label{min-height:0}#label:empty{margin:0}#clock{font-variant-numeric:tabular-nums}#explain{margin-top:15px}#go{min-width:85px}.controls button{margin-top:8px}.equations div{padding:10px 0;border-bottom:1px solid #dac5ae}.equations div:last-child{font-weight:bold;color:#325442;border:0}#challenge button{font-size:15px}#settings{margin-bottom:0}#scene text{font-family:system-ui,sans-serif} #angleBox[hidden]{display:none}#scene{font-size:18px}.controls output{float:right}#summary{line-height:1.6}.readings strong{font-size:17px}.grid{align-items:start}table{font-size:15px}th,td{padding:9px 2px}#label:empty{min-height:0}#label{min-height:0}#extra[hidden]{display:none}@media(max-width:400px){table{font-size:13px}} </style></head><body>
+<header><nav><a href="../">PHYSICS 101 / LABS</a><a href="./">Chapter 7</a><a href="practice_quiz.html">Quiz →</a></nav></header>
+<main>
+<section class="lab-hero"><b>CHAPTER 7 · LAB 10 · OPTIONAL CHALLENGE</b><h1>Beat the clock</h1><p>Can you lift a crate 6 m in 4 seconds? Find the lowest motor power that gets it there on time.</p></section>
+<section class="card"><h2>01 · Pick a motor</h2><p>Try the 30 kg crate first. Once you find the lowest power, keep that setting and double the load. Predict how high it will rise in 4 s.</p>
+<div id="modes" class="options"><button class="choice">1 · 30 kg</button><button class="choice">2 · 60 kg</button></div>
+<div class="grid"><div>
+<svg viewBox="0 0 420 302" role="img" aria-label="The crate rises on a cable. The dashed line shows the height needed to stay on schedule. The bottom of the crate marks its height.">
+<defs><pattern id="ticks" width="12" height="32" y="78" patternUnits="userSpaceOnUse"><path d="M0 0H12" stroke="#684736" stroke-width="3"/></pattern></defs>
+<path d="M60 270V78H394M60 270H394" fill="none" stroke="#876149" stroke-width="2"/>
+<rect x="48" y="76" width="12" height="197" fill="url(#ticks)"/>
+<g text-anchor="end" style="font-size:19px"><text x="44" y="84">6 m</text><text x="44" y="180">3 m</text><text x="44" y="276">0</text></g>
+<path d="M60 174H394" stroke="#dac4aa" stroke-dasharray="5 4"/>
+<rect x="257" y="48" width="137" height="30" rx="5" fill="#526344"/><text x="325" y="69" text-anchor="middle" style="fill:white">Delivery</text>
+<path d="M108 10H231" stroke="#593f35" stroke-width="7"/>
+<path id="cable" stroke="#50382e" stroke-width="3"/>
+<g id="crate"><path d="M-38 -37L0 -55L38 -37" stroke="#50382e" stroke-width="2" fill="none"/><rect x="-47" y="-38" width="94" height="38" rx="5" fill="#994624"/><path d="M-39 -38V0M39 -38V0" stroke="#f1bd73" stroke-width="5"/><text id="mass" y="-13" text-anchor="middle" style="fill:white;font-size:19px"></text></g>
+<g id="pace"><path d="M64 0H395" stroke="#006a68" stroke-dasharray="8 5" stroke-width="3"/><path d="M242 0L255 -7V7Z" fill="#006a68"/></g>
+</svg>
+<p class="small">Compare the bottom of the crate with the dashed line. The line rises at exactly 6 m in 4 s.</p>
+<div class="row read"><span id="clock"></span><span id="rise"></span></div>
+<div class="row run"><button id="go">Start lift</button><button id="reset">Reset</button></div>
+<p class="feedback" role="status" id="message"></p>
+</div><div class="controls"><label for="power">Motor power <output id="watts"></output></label>
+<input id="power" type="range" min="200" max="1200" step="50" value="300">
+<div class="options"><button id="minus">−50 W</button><button id="plus">+50 W</button></div>
+<p>Lift height · 6 m<br>Deadline · 4 s<br>Gravity · 10 m/s²</p>
+<b id="progress"></b><p id="record"></p></div></div>
+<p class="small">The motor lifts at constant speed. We use mechanical output power and ignore friction and the brief start and stop. The trial ends at delivery or at 4 s, whichever comes first.</p></section>
+<section class="card"><h2>02 · Track the work</h2>
+<p id="work" class="read"></p><div class="energy" style="background:#e6d6bf"><div id="potential"></div></div>
+<p id="rate"></p><p>Try two motors with the same crate. Both must do the same work to reach 6 m. More power means more work each second.</p>
+<div style="overflow:auto"><table><caption>Last three trials</caption><thead><tr><th>Load</th><th>Power</th><th>Time</th><th>Height</th><th>On time?</th></tr></thead><tbody id="history"><tr><td colspan="5">Start a lift to record a result.</td></tr></tbody></table></div></section>
+<details><summary>03 · Check the calculation for this load</summary><div class="equations" id="steps"></div></details>
+<section class="card"><h2>04 · One last prediction</h2><p>The same crate must now reach 6 m in 2 s instead of 4 s. What happens to the minimum power?</p>
+<div class="options" id="answers"><button>It halves</button><button>It stays the same</button><button>It doubles</button></div><p role="status" class="feedback" id="reply"></p></section>
+<div class="row links"><a href="lab_09.html">← Lab 9 · Loop rescue</a><a href="lab_07.html">Review Lab 7</a><a href="practice_quiz.html">Practice quiz →</a></div></main>
+<script>
+const $=id=>document.getElementById(id),put=(id,s)=>$(id).textContent=s,fmt=n=>n.toFixed(2)
+const modes=[...$('modes').children],best=[Infinity,Infinity],historyRows=[]
+let mode=0,m,p,work,minimum,duration,t,playing,frame,origin
+function draw(){
+ const h=Math.min(6,p*t/(10*m)),y=270-32*h
+ $('crate').setAttribute('transform','translate(170 '+y+')')
+ $('cable').setAttribute('d','M170 10V'+(y-55))
+ $('pace').setAttribute('transform','translate(0 '+(270-48*t)+')')
+ put('clock',fmt(t)+' / 4.00 s');put('rise',fmt(h)+' / 6.00 m')
+ put('work',Math.round(p*t)+' J of '+work+' J delivered')
+ $('potential').style.width=h/6*100+'%'
+}
+function reset(){
+ cancelAnimationFrame(frame);playing=false;t=0;m=30*(1+mode);p=+$('power').value;work=m*10*6;minimum=work/4;duration=Math.min(4,work/p)
+ put('mass',m+' kg');put('watts',p+' W');put('go','Start lift');put('message','')
+ $('minus').disabled=p===200;$('plus').disabled=p===1200
+ put('rate','At '+p+' W the motor delivers '+p+' J each second.')
+ $('steps').innerHTML=['1 · Work against gravity<br>W = mgh<br>W = '+m+' × 10 × 6 = '+work+' J','2 · Minimum power for a 4 s lift<br>P = W / t<br>P = '+work+' / 4 = '+minimum+' W','3 · Full lift time for your motor<br>t = W / P<br>t = '+work+' / '+p+' ≈ '+fmt(work/p)+' s','4 · Height when this trial ends<br>h = Pt / (mg)<br>'+(p>=minimum?'The crate reaches 6 m by the deadline.':'h = '+p+' × 4 / '+(m*10)+' ≈ '+fmt(4*p/(m*10))+' m')].map(s=>'<div>'+s+'</div>').join('')
+ score();draw()
+}
+function score(){
+ put('progress','Minimums found · '+best.filter((v,i)=>v===450*(1+i)).length+' / 2')
+ put('record',best.map((v,i)=>30*(i+1)+' kg best · '+(isFinite(v)?v+' W':'—')).join(' | '))
+}
+function tick(now){
+ t=Math.min(duration,Math.max(0,(now-origin)/1000));draw()
+ if(t<duration){frame=requestAnimationFrame(tick);return}
+ playing=false;put('go','Replay')
+ const ok=p>=minimum,h=Math.min(6,p*t/(10*m))
+ if(ok)best[mode]=Math.min(best[mode],p)
+ score()
+ put('message',!ok?'Time is up. The crate is '+fmt(6-h)+' m short. Try more power.':p>minimum?'Delivered '+fmt(4-t)+' s early. Try a lower power setting.':'Exactly 4 s! You found the minimum for '+m+' kg.'+(best[0]===450&&best[1]===900?' Double the load needs double the power.':' Try the other load.'))
+ historyRows.unshift('<tr><td>'+m+' kg</td><td>'+p+' W</td><td>'+fmt(t)+' s</td><td>'+fmt(h)+' m</td><td>'+(ok?'Yes':'No')+'</td></tr>')
+ historyRows.splice(3);$('history').innerHTML=historyRows.join('')
+}
+$('go').onclick=()=>{
+ if(playing){cancelAnimationFrame(frame);playing=false;put('go','Resume');return}
+ if(t>=duration)reset()
+ playing=true;origin=performance.now()-t*1000;put('go','Pause');frame=requestAnimationFrame(tick)
+}
+$('reset').onclick=reset;$('power').oninput=reset
+$('minus').onclick=()=>{$('power').stepDown();reset()}
+$('plus').onclick=()=>{$('power').stepUp();reset()}
+modes.forEach((b,i)=>b.onclick=()=>{mode=i;modes.forEach(c=>{c.classList.toggle('selected',c===b);c.setAttribute('aria-pressed',c===b)});reset()})
+modes[0].click()
+;[...$('answers').children].forEach((b,i)=>b.onclick=()=>put('reply',['Less power would make the lift take longer.','The work stays the same. What happens when you divide it by half the time?','Correct. The same work in half the time requires twice the power.'][i]))
+</script></body></html>
