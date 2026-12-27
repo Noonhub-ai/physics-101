@@ -1,5 +1,184 @@
-<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Physics 101 • Conservation of Energy</title>
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Spring Compression | Chapter 7 · Physics 101</title>
+<link rel="stylesheet" href="../autumn-labs.css?v=1">
 <style>
-*{box-sizing:border-box}body{margin:0;background:#faf5ed;color:#332620;font:16px/1.55 system-ui}main{max-width:1050px;margin:auto;padding:20px}header{background:#582337;color:#fff9eb;padding:28px;border-radius:22px}small{font-weight:750;letter-spacing:1.6px;color:#ffce92}h1,h2{font-family:Georgia;margin:6px 0;line-height:1.13}h1{font-size:clamp(30px,5vw,49px)}button,select{font:inherit;color:inherit;background:white;padding:10px 14px;border:1px solid #decec1;border-radius:12px;cursor:pointer;max-width:100%}nav{display:flex;gap:7px;flex-wrap:wrap;margin:16px 0}button:hover,button.on{background:#853722;color:white}article{background:white;padding:20px;border:1px solid #ebdece;border-radius:18px;min-width:0}.grid{display:grid;grid-template-columns:1.25fr 1fr;gap:14px}svg{width:100%;display:block;background:#fff8ed;border-radius:14px;margin:16px 0;font:15px system-ui}label{display:block;margin:16px 0}input{width:100%;accent-color:#b34c22}b{color:#844123}output{float:right;font-weight:bold;color:#17645c}.answer{background:#e0f2ea;color:#15554f;font-size:19px;font-weight:bold;padding:14px;border-radius:12px;margin:12px 0}.step{padding:10px 0;border-bottom:1px solid #eee0cf}summary{cursor:pointer;font-weight:bold;color:#782939;padding:10px 0}.choice{width:100%;text-align:left;margin:4px 0}button:disabled{opacity:1;cursor:default}.good{background:#dbf1df!important;color:#165d40!important}.bad{background:#ffe3d9!important;color:#89302a!important}footer{margin:20px 0;color:#735e52;font-size:14px}@media(max-width:700px){main{padding:10px}.grid{display:block}article{margin-bottom:10px;padding:14px}nav button{font-size:14px;padding:9px}}
-</style><main><a style="color:#702e29;display:inline-block;margin-bottom:12px" href="./">← Chapter 7 laboratories</a><header><small>PHYSICS 101　 /　 CHAPTER 07</small><h1>Conservation of Energy</h1>Mechanical energy and power　·　g = 10 m/s²</header><nav id=tabs></nav><section id=app></section><footer>Dr. Najwa Al Bouzieh　·　Applied Science University　·　Figures are schematic. Calculations use unrounded values.</footer></main>
-<script src="chapter.js"></script><script>lab(8)</script></html>
+*{box-sizing:border-box}body{margin:0;font:16px/1.5 system-ui,sans-serif}main,nav{max-width:1050px;margin:auto;padding:16px}nav,.row{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}nav{font-size:14px;font-weight:700}a{text-decoration:none;font-weight:700}a:hover{text-decoration:underline}
+.lab-hero{background:#94442b;color:#fff8ed;padding:clamp(18px,3vw,30px);border-radius:20px}.lab-hero h1{color:#fff8ed!important;font-size:clamp(30px,5vw,48px);line-height:1.1;margin:8px 0}.lab-hero b{font-size:13px;letter-spacing:1.5px;color:#ffe4bd}
+.card,details{border:1px solid;border-radius:18px;margin:16px 0;padding:clamp(14px,2.4vw,24px)}h2,summary{font-size:clamp(19px,3vw,23px);line-height:1.35;margin:0;color:#71382d;font-weight:750}p{margin:9px 0}summary{cursor:pointer}button{font:inherit;font-weight:650;border-radius:11px;padding:9px 14px;min-height:44px;border:1px solid #bf9679;cursor:pointer;touch-action:manipulation}button.choice{background:#fffdf8;color:#683530}button.choice[aria-pressed=true],button.choice:hover{background:#682d32;color:white}button:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid #00746b;outline-offset:3px}
+.options{display:flex;gap:8px;flex-wrap:wrap}.options button{flex:auto}.feedback{font-weight:600;color:#4d612f;margin:10px 0 0}.feedback:empty{display:none}
+.grid{display:grid;grid-template-columns:1.65fr 1fr;gap:22px;margin-top:16px}.grid>*{min-width:0}svg{display:block;width:100%;background:#fff6e5;border:1px solid #e6ceb2;border-radius:14px;font:600 16px system-ui;fill:#51372c}.controls{padding:15px;border-radius:14px;background:#f6e9da}label{display:block;font-weight:650;margin-top:14px}output{float:right;padding:0 7px;border-radius:6px}input{display:block;width:100%;height:30px;margin:4px 0;accent-color:#94442b}.controls .options button{padding:7px;font-size:15px}
+#go{flex:1;background:#526344;border-color:#435336}.run{margin:10px 0}.read{font-variant-numeric:tabular-nums;font-weight:700}.energy{display:flex;overflow:hidden;border-radius:9px;background:#bc571f;height:14px;margin:9px 0}#potential{background:#246a69}.ug{color:#206664}.ke{color:#9a4115}.small,footer{font-size:14px;color:#674f42}.formula,.result{padding:12px;border-radius:10px;font-size:18px;font-weight:650;margin-top:12px}.mathline{border-bottom:1px solid #dcc5ac;padding:9px 0}footer{margin:22px 0}.links{margin-top:14px;gap:16px;justify-content:space-evenly}
+@media(max-width:730px){.grid{grid-template-columns:1fr;gap:12px}main,nav{padding:10px}nav{font-size:12px}.card{margin:12px 0}.row{gap:6px}.options button{font-size:14px;padding:8px}.read{font-size:14px}svg{font-size:18px}.controls{padding:12px}}
+.points button.choice.selected[aria-pressed=true],.options button.choice.selected[aria-pressed=true]{background:#682d32!important;color:#fff!important;border-color:#682d32!important}
+#go{background:#526344!important;color:white!important}#scene{font-size:17px}#label{min-height:1.5em}#dot{fill:#bf491f;stroke:#843119;stroke-width:2}.controls p{margin:14px 0}.controls button{width:100%}.result:empty{display:none}#hold{display:flex;gap:8px;align-items:center;font-weight:500}#stop{width:20px;height:20px;flex:none}.mathline{overflow-wrap:anywhere}.small{font-size:15px}.read{gap:6px}#challenge button{font-size:16px}
+.points{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:10px 0}.points button{padding:6px}.points span{display:block;font-size:14px}table{width:100%;border-collapse:collapse;text-align:center;font-variant-numeric:tabular-nums}th,td{padding:9px 3px;border-bottom:1px solid #decbb4}tr.current{background:#dce9db;font-weight:700}#scene{font-size:18px}.controls p{margin:9px 0} @media(max-width:460px){table{font-size:14px}.points button{padding:4px}} #modes{margin-top:15px}#modes button{flex:1 1 130px}#modes small{display:block;font-size:13px}#thermal{background:#775277}.heat{color:#70436f}.energy{background:#bc571f}#potential,#thermal{flex:none}.legend{display:flex;justify-content:space-between;gap:5px;text-align:center;font-size:15px}.legend strong{display:block;font-variant-numeric:tabular-nums}.legend div{flex:1}#scene{font-size:19px}.roughText{color:#983b19}.controls .options button{width:auto}.row.run button{padding:10px}.row.run{flex-wrap:wrap}#label{min-height:3em}#notes{line-height:1.6}.controls [hidden]{display:none}#modeNote{margin-bottom:0}#question{max-width:800px}#demo{margin-top:10px}@media(max-width:500px){#modes button{flex:1 1 0;padding:8px 3px;font-size:13px}#modes{gap:4px}.legend{font-size:13px}.options button{min-width:0}.row.run button{font-size:14px}} #springBar{background:#775277}#thermal{background:#986420}#stages{margin:12px 0}#stages button{padding:8px 6px;font-size:14px}.legend{flex-wrap:wrap}.legend div{min-width:65px}#label{margin:8px 0}#scene{font-size:18px}#rule{font-weight:650;margin:9px 0}#status{min-height:1.5em}#problem{max-width:760px}.controls output{font-size:15px}#readings{margin-top:10px}#summary{margin-top:8px}#energyTotal{margin-bottom:0}#units{font-size:14px}@media(max-width:400px){#stages button{font-size:13px}.controls label{font-size:15px}} </style></head><body>
+<header><nav><a href="../">PHYSICS 101 / LABS</a><a href="./">Chapter 7</a><a href="lab_06.html">Next lab →</a></nav></header>
+<main>
+
+
+
+
+<div class="lab-hero"><b>CHAPTER 7 · LABORATORY 05</b><h1>Spring compression</h1>How far does the block travel after it touches the spring?</div>
+<div id="modes" class="options"><button class="choice"><small>Example 8</small>Incline</button><button class="choice"><small>Example 9</small>Vertical</button><button class="choice"><small>Example 10</small>Friction</button></div>
+<section class="card"><h2>01 · Make a prediction</h2><p id="question"></p>
+<div class="options" id="predict"></div><p id="response" role="status" class="feedback"></p></section>
+<section class="card"><div class="row"><h2>02 · Watch the spring</h2><span class="small">g = 10 m/s²</span></div>
+<p id="intro"></p>
+<div class="grid"><div>
+<svg id="scene" viewBox="0 0 440 310" role="img" aria-label="Spring and block at release">
+<defs><pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M0 0H32" fill="none" stroke="#eddbc3" stroke-width="1.5"/></pattern></defs>
+<rect width="440" height="310" fill="url(#grid)"/><g id="diagram"></g></svg>
+<div class="options" id="stages"><button class="choice">Release</button><button class="choice">Contact</button><button class="choice">Maximum</button></div>
+<div class="row run"><button id="go">▶ Start</button><button id="reset" class="choice">↺ Reset</button></div>
+<div id="label" class="feedback" role="status"></div>
+<div class="row read" id="readings"><span id="compression"></span><span id="speed"></span></div>
+<div class="energy"><div id="potential"></div><div id="kinetic"></div><div id="springBar"></div><div id="thermal"></div></div>
+<div class="legend"><div class="ug">Gravity<strong id="u"></strong></div><div class="ke">Kinetic<strong id="v"></strong></div><div class="heat">Spring<strong id="s"></strong></div><div style="color:#80550e" id="heat">Thermal<strong id="q"></strong></div></div>
+<p class="small" id="energyTotal"></p></div>
+<div class="controls"><strong>Set the measured values</strong>
+<label>Maximum x <output id="ox"></output><input id="x" type="range" step="1" aria-label="Maximum compression in centimetres"></label>
+<label>Spring constant k <output id="ok"></output><input id="k" type="range" step="50" aria-label="Spring constant in newtons per metre"></label>
+<p id="task"></p><p id="rule"></p>
+<p class="small">Select any stage or play the motion. The drawing is schematic and the compression plays in slow motion.</p>
+<button id="restore" class="choice">Restore lecture values</button></div></div></section>
+<section class="card"><h2>03 · Check your reasoning</h2>
+<p id="insight"></p><details><summary id="target"></summary><div id="steps"></div></details>
+<details><summary>Why is the speed zero twice?</summary><p>The block starts from rest. At first contact it is moving, and the spring has stored no energy yet.</p><p>At maximum compression, the block is momentarily at rest before rebounding. Zero speed here does not mean zero force.</p></details></section>
+<section class="card"><h2 id="example"></h2><p id="problem"></p>
+<details id="solution"><summary>Show the solution step by step</summary><div id="worked"></div></details><button class="choice" id="demo">Run the lecture example</button></section>
+<section class="card"><h2>05 · Quick check</h2><p>For the same spring, doubling the compression from 10 cm to 20 cm changes its stored energy by what factor?</p>
+<div class="options" id="challenge"><button class="choice">× 2</button><button class="choice">× 4</button><button class="choice">× ½</button></div><p class="feedback" id="answer" role="status"></p></section>
+<div class="row links"><a href="lab_04.html">← Lab 4 · Friction</a><a href="practice_quiz.html">Practice quiz</a><a href="lab_06.html">Lab 6 · Power →</a></div>
+<footer>Dr. Najwa Al Bouzieh · Applied Science University</footer></main>
+<script>
+
+
+
+const el=id=>document.getElementById(id),put=(id,t)=>el(id).textContent=t,attr=(id,k,v)=>el(id).setAttribute(k,v)
+function choose(id,feedback,options){
+ const buttons=[...el(id).children]
+ buttons.forEach((btn,i)=>{btn.onclick=()=>{buttons.forEach(b=>{b.classList.toggle('selected',btn===b);b.setAttribute('aria-pressed',btn===b)});put(feedback,options[i])}})
+}
+
+
+
+const configurations=[
+ [5,20,10,500,1500,1000,'The block moves a distance d along a smooth 30° incline before contact. It compresses the spring by x. What is the total vertical drop?',['d sin 30°','(d + x) sin 30°','d + x'],['Include the extra distance after contact.','Correct. Both distances are measured along the incline.','That is the distance along the ramp. Take its vertical component.'],'A 2 kg block slides from rest down a smooth 30° incline. The spring constant is 1000 N/m and the maximum compression is 10 cm. Find the initial gap d.'],
+ [10,35,20,500,1500,1000,'A block falls through a gap d and then compresses a vertical spring by x. The natural spring length is L. How far does the block fall altogether?',['d + L','d + x','d − x'],['L is the full spring length. Only part of the spring compresses.','Correct. The block moves down during both stages.','The block keeps moving down after contact, so add the two distances.'],'A 2 kg block falls from rest onto a vertical spring with k = 1000 N/m. The maximum compression is 20 cm. Find the initial gap d.'],
+ [5,50,15,200,1000,500,'A 10 kg block slides down a rough 30° ramp with a 2 m vertical drop. The floor is smooth. Which distance determines the work of friction?',['2 m','4 m','4 m + x'],['Use the length of the rough path. The 2 m is vertical.','Correct. The rough ramp is 2 / sin 30° = 4 m long.','The spring compresses on the smooth floor. Friction ends at B.'],'A 10 kg block starts from rest 2 m above the floor. Only the 30° ramp is rough. A 500 N/m spring compresses by 15 cm. Find the friction force on the ramp.']]
+let mode,X,K,m,d,E,Q,H,a,w,touch,alpha,phase,frame,running
+const fmt=n=>+n.toFixed(5)
+function mark(id,i){[...el(id).children].forEach((b,j)=>{b.setAttribute('aria-pressed',i===j);b.classList.toggle('selected',i===j)})}
+choose('challenge','answer',['The compression is squared in the energy equation.','Correct. U = ½kx², so doubling x multiplies the energy by four.','More compression stores more energy. Try squaring the ratio.'])
+function solve(x,k){
+ const e=0.5*k*x*x,rows=['At release and maximum compression, the kinetic energy is zero.','x = '+fmt(100*x)+' cm = '+fmt(x)+' m','Spring energy = ½ × '+k+' × '+fmt(x)+'² = '+fmt(e)+' J']
+ if(mode===2)rows.push('Rough distance = 2 / sin 30° = 4 m','Initial energy = 10 × 10 × 2 = 200 J','200 − 4fₖ = '+fmt(e),'4fₖ = '+fmt(200-e),'fₖ = '+fmt((200-e)/4)+' N')
+ else{
+ if(mode===1)rows.push('Measure both heights from the spring base.','Initial height = L + d','Final height = L − x','Drop = (L + d) − (L − x) = d + x')
+ else rows.push('Distance along ramp = d + x','Vertical drop = (d + x) sin 30°')
+ const c=mode===0?10:20
+ rows.push('mg × vertical drop = ½kx²',c+'(d + '+x+') = '+fmt(e),'d + '+x+' = '+fmt(e/c)+' m','d = '+fmt(e/c)+' − '+x+' = '+fmt(e/c-x)+' m')
+ }
+ return rows.map((s,i)=>'<div class="'+(i===rows.length-1?'result':'mathline')+'">'+(i+1)+'. '+s+'</div>').join('')
+}
+function setMode(i){
+ mode=i;mark('modes',i)
+ let [lo,hi,x,min,max,k,p,options,hints,problem]=configurations[i]
+ Object.assign(el('x'),{min:lo,max:hi,value:x});Object.assign(el('k'),{min,max,value:k})
+ put('question',p);put('response','');el('predict').innerHTML=options.map(o=>'<button class="choice">'+o+'</button>').join('');choose('predict','response',hints)
+ put('intro',['A 2 kg block starts from rest on a smooth incline. Follow its motion along the slope.','A 2 kg block drops from rest. The uncompressed spring is L = 50 cm long. The purple reading beside the coils shows the remaining length. Ignore air resistance.','The ramp is rough and the floor is smooth. The block starts from rest. Watch where the thermal energy stops increasing.'][i])
+ put('task',i===2?'Find the friction force that would give this compression.':'Find the initial gap d that would give this compression.')
+ put('rule',['d is the gap along the incline. x is the additional travel along it.','d is the gap above the spring. L is the spring length. x is how much shorter it becomes.','The 2 m drop determines gravitational energy. Friction acts along the full 4 m ramp.'][i])
+ put('insight',['The spring compresses along the ramp. Convert the total travel into a vertical drop before using mgh.','Use the same reference level at both ends. At maximum compression the spring still has length L − x.','Friction removes mechanical energy only on the ramp. All the kinetic energy at B becomes spring energy at maximum compression.'][i])
+ put('target',i===2?'Calculate friction with my settings':'Calculate the gap with my settings')
+ put('example','04 · Example '+(8+i)+' from your slides');put('problem',problem)
+ el('heat').hidden=i!==2;el('worked').innerHTML=solve(x/100,k)
+ document.querySelectorAll('details').forEach(o=>o.open=false);setup()
+}
+function setup(){
+ X=+el('x').value/100;K=+el('k').value;m=mode===2?10:2
+ E=K*X*X/2;Q=mode===2?200-E:0;a=[5,10,0][mode]
+ d=mode===2?4:E/(m*a)-X;H=mode===2?2:(d+X)*a/10
+ touch=Math.sqrt(mode===2?2*E/m:2*a*d);w=Math.sqrt(K/m)
+ // Exact solution after contact, displacement measured from the natural spring end.
+ alpha=Math.PI/2+Math.atan2(a,w*touch)
+ put('ox',el('x').value+' cm');put('ok',K+' N/m')
+ put('energyTotal','Total energy = '+fmt(E+Q)+' J. Zero gravitational height is at maximum compression.')
+ el('steps').innerHTML=solve(X,K);jump(0)
+}
+const line=(p,c='#56443d',w=2,dash='')=>'<path d="'+p+'" fill="none" stroke="'+c+'" stroke-width="'+w+'" stroke-dasharray="'+dash+'"/>'
+const txt=(x,y,t,c='#49302a')=>'<text x="'+x+'" y="'+y+'" fill="'+c+'" text-anchor="middle">'+t+'</text>'
+const teal='#226861',rust='#a3411f',purple='#754673'
+function spring(x,end){
+ let p='M'+x+' 0L'+(x+4)+' 0'
+ for(let j=0;j<16;j++)p+='L'+(x+4+(end-x-8)*(j+.5)/16)+' '+(j%2?10:-10)
+ return line(p+'L'+(end-4)+' 0H'+end,purple,3)+line('M'+x+' -15v30',purple,4)+line('M'+end+' -21v42','#49302a',6)
+}
+const body=(x,y,angle)=>'<g transform="translate('+x+' '+y+') rotate('+angle+')"><rect x="-36" y="-16" width="36" height="32" rx="4" fill="#8c3736"/><path d="M-28 0H-9l-6 -6m6 6l-6 6" fill="none" stroke="white" stroke-width="2.4"/></g>'
+function diagram(r,z){
+ let s='',p=X?z/X:0
+ if(mode===1){
+ const y=156+240*z,limit=156+240*X
+ s+=line('M60 58H309M60 156H386M60 '+limit+'H314','#bca081',1.6,'5 4')
+ s+=line('M99 58V156M92 58H106M92 156H106',teal,3)+txt(71,111,'d',teal)
+ s+=line('M99 156V'+limit+'M92 '+limit+'H106',rust,3)+txt(71,(156+limit)/2+6,'x',rust)
+ s+=line('M355 156V276M348 156H362M348 276H362',purple,3)+txt(383,222,'L',purple)
+ s+=txt(277,144,'First contact')+txt(245,302,'Spring base')+line('M130 276H328','#51362d',5)
+ s+='<g transform="translate(182 0) rotate(90)">'+spring(y,276)+'</g>'+body(182,58+98*r+240*z,90)
+ s+=txt(335,34,'L = 50 cm',purple)
+ if(z>0)s+=txt(270,(y+276)/2+6,(50-100*z).toFixed(1)+' cm',purple)
+ }else if(mode===0){
+ const end=171+X*310,u=171+310*z
+ s+='<g transform="translate(68 62) rotate(30)">'+line('M-40 19H363',teal,5)+line('M0 -48H171M0 -55V-41M171 -55V-41',teal,3)+txt(85,-58,'d',teal)
+ s+=line('M171 -48H'+end+'M'+end+' -55V-41',rust,3)+txt((171+end)/2,-60,'x',rust)
+ s+=line('M171 -38V19M'+end+' -38V19','#a58873',1.5,'4 4')+spring(u,355)+body(171*r+310*z,0,0)+'</g>'
+ s+=line('M44 258H370','#967967',2,'5 4')+txt(268,248,'30°')+txt(149,289,'Smooth incline',teal)
+ }else{
+ let u=308+145*z
+ s+=line('M58 90L224 186','#9c431d',7)+line('M58 90L224 186','#ffdaa3',4,'3 7')+line('M224 186H426',teal,6)+line('M58 90V186H224','#9c7354',2,'4 4')
+ s+=txt(29,145,'2 m')+txt(170,83,'4 m rough ramp',rust)+txt(152,178,'30°')+txt(224,218,'B')+txt(338,218,'Smooth floor',teal)
+ s+='<g transform="translate(0 166)">'+spring(u,416)+'</g>'
+ s+=line('M308 109V183M'+(308+145*X)+' 109V149','#ac8766',2,'4 4')+line('M308 109h'+145*X,rust,3)+txt(308+72.5*X,97,'x',rust)
+ s+=r<1?body(68+166*r,72+96*r,30):body(224+84*(r-1)+145*z,166,0)
+ s+=txt(219,273,'Friction ends at B',rust)
+ }
+ el('diagram').innerHTML=s;const arrow=el('diagram').querySelector('path[stroke=white]');if(arrow&&(phase===0||phase===2))arrow.remove()
+}
+function render(){
+ const pre=Math.min(phase,1),u=Math.max(0,phase-1)
+ let r=pre*pre
+ if(mode===2){const ratio=8/9;r=pre<ratio?(pre/ratio)**2:1+(pre-ratio)/(1-ratio)}
+ const z=u===1?X:a/(w*w)*(1-Math.cos(alpha*u))+touch/w*Math.sin(alpha*u)
+ const U=mode===2?200*(1-Math.min(r,1)):m*a*(d*(1-r)+X-z)
+ const heat=Q*Math.min(r,1),S=.5*K*z*z,V=Math.max(0,E+Q-U-heat-S)
+ diagram(r,z);mark('stages',phase)
+ put('compression','Compression · '+(z*100).toFixed(1)+' cm');put('speed','v = '+Math.sqrt(2*V/m).toFixed(2)+' m/s')
+ for(const [name,id,value] of [['potential','u',U],['kinetic','v',V],['springBar','s',S],['thermal','q',heat]]){
+ el(name).style.width=100*value/(E+Q)+'%';put(id,value.toFixed(2)+' J')
+ }
+}
+function jump(i){
+ cancelAnimationFrame(frame);running=false;phase=i;render()
+ put('label',['Release · The block starts from rest.','First contact · The block is moving. The spring is still at its natural length.','Maximum compression · The block is momentarily at rest.'][i])
+ put('go',['▶ Start','▶ Compress spring','▶ Replay'][i]);attr('scene','aria-label',el('label').textContent+' '+el('rule').textContent)
+}
+function play(){
+ if(running){cancelAnimationFrame(frame);running=false;put('go','▶ Resume');put('label','Paused. Check the speed and energy readings.');return}
+ if(phase===2)jump(0)
+ const next=phase<1?1:2,start=phase,begin=performance.now(),duration=next===1?3000:2200
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches){jump(next);return}
+ put('go','Ⅱ Pause');put('label',next===1?'Approaching the spring.':'The spring is storing energy.');running=true
+ function tick(now){
+ phase=start+Math.max(0,now-begin)/duration
+ if(phase>=next){jump(next);return}
+ render();frame=requestAnimationFrame(tick)
+ }
+ frame=requestAnimationFrame(tick)
+}
+;[...el('modes').children].forEach((b,i)=>b.onclick=()=>setMode(i))
+;[...el('stages').children].forEach((b,i)=>b.onclick=()=>jump(i))
+el('go').onclick=play;el('reset').onclick=()=>jump(0);el('restore').onclick=()=>setMode(mode)
+el('demo').onclick=()=>{setMode(mode);el('scene').scrollIntoView({block:'center'});play()}
+el('x').oninput=el('k').oninput=setup;setMode(0)
+</script></body></html>
