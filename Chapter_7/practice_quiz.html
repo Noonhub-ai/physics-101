@@ -1,11 +1,20 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Practice Quiz | Chapter 7 · Physics 101</title>
-<link rel="stylesheet" href="../autumn-labs.css?v=1">
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#faf9ff"><title>Physics 101 · Chapter 7 Practice Center</title><style>
+:root{color-scheme:light;--ink:#26354a;--muted:#586779;--line:#e3deed;--teal:#287a77;--purple:#6770b4}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse 70% 30% at 85% 0%,#e8e4ff,transparent 78%),#faf9ff;color:var(--ink);font:16px/1.55 system-ui,Segoe UI,sans-serif}.top{background:#fffdfef0;border-bottom:1px solid var(--line)}.topinner{max-width:1100px;margin:auto;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;padding:14px}.top a{color:var(--ink);text-decoration:none}.brand{font-weight:800;letter-spacing:.08em;font-size:.84rem}.wrap{max-width:1100px;margin:auto;padding:16px}.hero,.panel{background:#fff;border:1px solid var(--line);border-radius:17px;padding:22px;margin:15px 0;box-shadow:0 4px 17px #3e47630a}.hero{background:linear-gradient(120deg,#f2eeff,#eaf8f2 86%)}h1{font-size:clamp(1.8rem,4vw,2.8rem);margin:10px 0}h2{font-size:1.25rem;margin:0 0 12px}.eyebrow{color:var(--teal);letter-spacing:.15em;text-transform:uppercase;font-size:.8rem;font-weight:800}.muted{color:var(--muted)}.layout{display:grid;grid-template-columns:255px minmax(0,1fr);gap:16px}.modebar{display:flex;gap:9px;flex-wrap:wrap}.btn{background:#d8f2eb;border:1px solid #afd7ce;color:#184d4b;border-radius:10px;padding:10px 14px;font:700 .95rem system-ui;cursor:pointer}.btn.secondary{background:#eee8ff;border-color:#dbd1f4;color:#514475}.btn:disabled{opacity:.45;cursor:not-allowed}.btn:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid #9168ac;outline-offset:3px}select{width:100%;padding:10px;border:1px solid var(--line);border-radius:9px;background:#fff;font:inherit}.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:15px}.metric{background:#faf8ff;border:1px solid var(--line);border-radius:10px;padding:10px;font-size:.78rem}.metric b{display:block;font-size:1.25rem;color:var(--teal)}.progress{height:9px;border-radius:9px;background:#eae5f3;overflow:hidden;margin:12px 0}.bar{height:100%;background:#71baaa}.question{font-size:1.16rem;font-weight:700;margin:20px 0;white-space:pre-wrap}.answers{display:grid;gap:10px}.choice{width:100%;text-align:left;background:#fcfbff;border:1px solid #ded9ec;border-radius:12px;padding:14px;color:var(--ink);font:inherit;cursor:pointer}.choice.selected{background:#efebff;border:2px solid var(--purple)}.choice.right{background:#e9f8ef;border:2px solid #58a88f}.choice.wrong{background:#fff0f0;border:2px solid #c97d88}.choice:disabled{cursor:default}.feedback{margin:13px 0;padding:14px;border-radius:11px;background:#f3faf6;border:1px solid #cbe8db;white-space:pre-wrap}.actions{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-top:18px}.review{border-bottom:1px solid var(--line);padding:14px 0}.review p{margin:6px 0}.written{border:1px solid var(--line);background:#fcfbff;border-radius:12px;padding:15px;margin:13px 0}.written summary{cursor:pointer;font-weight:700;color:var(--purple)}.worked{white-space:pre-wrap;margin-top:12px}.notice{background:#fff6ed;border:1px solid #f0dbcc;padding:12px;border-radius:10px}.pill{display:inline-block;background:#eee8fc;color:#554878;padding:5px 9px;border-radius:99px;font-size:.8rem;font-weight:700}.clock{font-variant-numeric:tabular-nums}footer{color:var(--muted);font-size:.82rem;text-align:center;padding:15px}@media(max-width:780px){.layout{grid-template-columns:1fr}}@media(max-width:520px){.wrap{padding:10px}.hero,.panel{padding:14px}.metric b{font-size:1rem}}
+
+.choice{display:block;line-height:1.5}.choice:not(:disabled):hover{background:#f2f8f6}
+.figure{max-width:580px;margin:14px auto;background:#f8fbfd;border:1px solid var(--line);border-radius:13px;padding:8px}.figure svg{display:block;width:100%;height:auto;max-height:350px}
+.answerfields{display:grid;grid-template-columns:repeat(auto-fit,minmax(185px,1fr));gap:10px;margin:14px 0}.answerfields label{display:grid;gap:6px;font-size:.87rem;font-weight:750}.answerfields input{font:inherit;min-width:0;width:100%;padding:11px;border:1px solid #cac8d9;border-radius:9px;background:#fff}
+.answerfeedback{white-space:pre-line;margin:12px 0;padding:13px;border-radius:11px;background:#eef8f4}.answerfeedback.bad{background:#fff3e8}
+.written .btn{margin:7px 7px 5px 0}.worked{background:#edf8f3;padding:14px;border-radius:11px;line-height:1.8}
+.question{white-space:normal}.top .topinner{align-items:center}.notice{line-height:1.6}
+@media(max-width:520px){.answerfields{grid-template-columns:1fr}} .question{overflow-wrap:anywhere;white-space:pre-line}.choice,.btn,select,.written summary{min-height:44px;touch-action:manipulation}.choice{overflow-wrap:anywhere}.figure svg{max-height:280px}.panel{min-width:0}.answerfields input{font-size:16px}@media(max-width:520px){.modebar .btn{flex:1;min-width:105px}.actions .btn{flex:1}.figure{padding:4px}.question{font-size:1.08rem}.choice{min-height:52px}.metrics{grid-template-columns:repeat(3,minmax(0,1fr))}.metric{padding:7px}.hero,.panel{margin:10px 0}}</style><link rel="stylesheet" href="../autumn-labs.css?v=1">
 <style>
-*{box-sizing:border-box}body{margin:0;font:16px/1.48 system-ui,sans-serif;min-height:100vh}main,nav{max-width:720px;margin:auto;padding:14px}nav,.row{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap}a{font-weight:700;text-decoration:none}nav{font-size:14px}a:hover{text-decoration:underline}.banner{background:#94442b;border-radius:18px;padding:16px 20px;color:#fff8ed}.banner h1{font-size:clamp(23px,4vw,32px);margin:3px 0;color:white!important;line-height:1.16}.banner b{font-size:12px;letter-spacing:1.4px;color:#ffe4bd}.card{margin:12px 0;padding:clamp(12px,3vw,22px);border:1px solid;border-radius:18px}h2{font-size:clamp(17px,3vw,21px);line-height:1.4;margin:12px 0}p{margin:8px 0}.row{font-weight:700;font-size:15px}progress{width:100%;accent-color:#526344;height:12px}button{font:inherit;cursor:pointer;border:1px solid;border-radius:12px;padding:10px 12px;width:100%;min-height:46px;font-weight:650}button.choice{text-align:left;display:flex;gap:12px;align-items:center;margin:7px 0;background:white!important;color:#492d23!important;border-color:#d9bca4!important}button.choice b{color:#814126}button.choice:enabled:hover{outline:2px solid #94442b}button:disabled{opacity:1;cursor:default}button.choice.good{background:#ddefda!important;border-color:#456c35!important}button.choice.bad{background:#ffe0d3!important;border-color:#a53620!important}button.next{background:#526344!important;color:white!important;margin-top:12px}svg{width:100%;max-width:350px;display:block;background:#fff1df;margin:10px auto;border-radius:14px;font:600 16px system-ui}#feedback:not(:empty),details{padding:12px 0;border-top:1px solid #dbc2ac;margin-top:14px}summary{cursor:pointer;font-weight:650}footer{font-size:13px;text-align:center;padding:12px;color:#705043}button:focus-visible,summary:focus-visible{outline:3px solid #137571}h2:focus{outline:none}@media(max-width:480px){main,nav{padding:9px}.banner{padding:12px}.banner,nav{font-size:13px}button.choice{padding:8px 10px}}
-</style></head><body><header><nav><a href="./">← Chapter 7 labs</a><a href="worked_examples.html">Worked examples</a></nav></header>
-<main><div class="banner"><b>PHYSICS 101 · CHAPTER 7</b><h1>Conservation of Energy</h1>Practice quiz · 10 different questions · g = 10 m/s²</div><section id="app" class="card"></section><footer>Dr. Najwa Al Bouzieh · Applied Science University<br>Figures are schematic. Use unrounded values until the final step.</footer></main>
-<script>
+.modebar a{text-decoration:none;text-align:center}.metric{padding:8px 5px;text-align:center}.panel{min-width:0}.figure{max-width:410px}.figure svg{font:600 16px system-ui}.feedback p{margin:6px 0}.choice.right{background:#e9f8ef!important;color:#184a32!important;border-color:#58a88f!important}.choice.wrong{background:#fff0f0!important;color:#842831!important;border-color:#c97d88!important}.choice:focus-visible,summary:focus-visible{outline:3px solid #94442b}.question:focus{outline:none}summary{font-weight:700;cursor:pointer}.btn:disabled{opacity:.55}#workspace{scroll-margin-top:10px;align-self:start}aside{align-self:start}#restart{width:100%;margin-top:13px}.pill{margin:2px 0}
+@media(max-width:780px){.layout{gap:0}#description{display:none}aside.panel{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:10px}aside h2{font-size:1rem;margin:0}.metrics{flex:1;margin:0;min-width:180px}.metric{font-size:.73rem;overflow-wrap:anywhere}#restart{width:auto;margin:0}#settings{width:100%}#settings:empty{display:none}#workspace{margin-top:0}.topinner{gap:5px;font-size:.86rem}.hero p{margin:6px 0}.hero h1{line-height:1.12}.question{margin:10px 0}.actions .btn{padding:10px 6px}.modebar .btn{min-width:0;padding:9px 6px;font-size:.88rem}}
+@media(max-width:550px){aside h2{display:none}.metric{padding:4px!important}#restart{font-size:.8rem;padding:9px} .hero h1{font-size:1.55rem}.hero p{font-size:.92rem}}
+</style></head><body><header class="top"><div class="topinner"><a class="brand" href="./">PHYSICS 101 / CHAPTER 7</a><a href="./">← Back to laboratories</a></div></header><main class="wrap"><section class="hero"><div class="eyebrow">Chapter 7 · Exam preparation</div><h1>Conservation of Energy Practice Center</h1><p>Try 10 different questions from a bank of 20, or focus on one topic. Check each answer and review any mistakes at the end.</p><span class="pill">g = 10 m/s²</span> <span class="pill">sin 30° = 0.5</span></section>
+<div class="modebar"><button class="btn" id="mixed">Mixed quiz</button><button class="btn secondary" id="topic">Topic practice</button><a class="btn secondary" href="worked_examples.html">Worked examples</a></div>
+<div class="layout"><aside class="panel"><h2 id="modeName">Mixed quiz</h2><p id="description" class="muted">Each attempt covers motion, friction, springs and power.</p><div id="settings"></div><div class="metrics"><div class="metric">Answered<b id="answered">0</b></div><div class="metric">Correct<b id="correct">0</b></div><div class="metric">Total<b id="third">10</b></div></div><button class="btn secondary" id="restart">Restart</button></aside><section class="panel" id="workspace"></section></div><footer>Physics 101 · Chapter 7 · Developed by Dr. Najwa Al Bouzieh · Applied Science University<br>Figures are schematic. Round only the final answer.</footer></main><script>
 const $=id=>document.getElementById(id)
 const bank=[
 ['A frictionless track drops from 12 m to 4 m. A particle starts from rest. What is its speed at 4 m?','12.65 m/s','15.49 m/s','8.94 m/s','8 m/s','v = √[20(12 − 4)] m/s.',1,12,4],
@@ -51,34 +60,53 @@ if(i===14){alt='Cable pulls the block uphill parallel to a 40° ramp';d=path('M7
 if(i===17){alt='A rough flat section precedes a smooth loop';d=path('M23 25Q44 143 94 143H246a48 48 0 1 1 .1 0')+dot(23,25)+path('M94 143H184M94 137V149M184 137V149','#b65029')+txt(137,170,'2 m rough')+txt(246,101,'Smooth')}
 return d?'<svg role="img" aria-label="'+alt+'" viewBox="0 0 340 184">'+d+'</svg>':''
 }
-let questions,pos,score,locked,missed
-function quiz(){questions=drawSet();pos=score=0;missed=[];ask()}
-function explanation(q){return q[5].split(' | ').map(s=>'<p>'+s+'</p>').join('')}
-function review({id,answer}){
- const q=bank[id]
- return '<details><summary>'+q[0]+'</summary>'+figure(q[6])+'<p>Your answer · '+q[answer]+'</p><b>Correct answer · '+q[1]+'</b>'+explanation(q)+'<a href="lab_'+String(labs[id]).padStart(2,'0')+'.html">Review Lab '+labs[id]+' →</a></details>'
+
+const names=['Motion and energy','Friction','Springs','Power'],sessions={}
+let mode=-1
+function start(){
+ const ids=mode<0?drawSet():shuffle(groups[mode])
+ sessions[mode]={ids,pos:0,answers:{},orders:ids.map(()=>shuffle([1,2,3,4]))}
+ render()
 }
-function ask(){
- locked=false
- if(pos===questions.length){
- $('app').innerHTML='<h2 tabindex="-1">Score · '+score+' / 10</h2>'+(missed.length?'<p>Open a missed question to review your answer and the solution.</p>'+missed.map(review).join(''):'<p>All 10 correct. Well done!</p>')+'<button class="next" onclick="quiz()">New attempt</button><p>Each attempt draws 10 different questions from 20. Questions may return in later attempts.</p>'
- }else{
- const q=bank[questions[pos]]
- $('app').innerHTML='<div class="row"><span>Question '+(pos+1)+' / 10</span><span id="score">Score · '+score+'</span></div><progress aria-label="Questions answered" max="10" value="'+pos+'"></progress><h2 tabindex="-1">'+q[0]+'</h2>'+figure(q[6])+shuffle([1,2,3,4]).map((j,i)=>'<button class="choice" data-index="'+j+'" onclick="pick(this)"><b>'+('ABCD'[i])+'</b><span>'+q[j]+'</span></button>').join('')+'<div id="feedback" role="status"></div>'
+function switchMode(n){
+ mode=n
+ for(const key of ['mixed','topic']){
+ const active=(key==='mixed')===(n<0)
+ $(key).classList.toggle('secondary',!active);$(key).setAttribute('aria-pressed',active)
  }
- document.querySelector('h2').focus({preventScroll:true});window.scrollTo(0,0)
+ $('modeName').textContent=n<0?'Mixed quiz':'Topic practice'
+ $('description').textContent=n<0?'Each attempt covers motion, friction, springs and power.':'Select a topic to practice all its questions.'
+ $('settings').innerHTML=n<0?'':'<select aria-label="Choose a topic" id="category">'+names.map((s,i)=>'<option value="'+i+'" '+(n===i?'selected':'')+'>'+s+'</option>').join('')+'</select>'
+ if(n>=0)$('category').onchange=e=>switchMode(+e.target.value)
+ if(sessions[n])render();else start()
 }
-function pick(btn){
- if(locked)return
- locked=true
- const id=questions[pos],q=bank[id],answer=+btn.dataset.index,ok=answer===1
- if(ok)score++;else missed.push({id,answer})
- $('score').textContent='Score · '+score
- document.querySelector('progress').value=pos+1
- document.querySelectorAll('.choice').forEach(b=>{b.disabled=true;if(+b.dataset.index===1)b.classList.add('good');else if(b===btn)b.classList.add('bad')})
- $('feedback').innerHTML='<b>'+(ok?'Correct!':'Correct answer · '+q[1])+'</b>'+explanation(q)+'<button class="next">'+(pos===9?'See score':'Next question')+' →</button>'
- const next=document.querySelector('.next')
- next.onclick=()=>{pos++;ask()};next.focus({preventScroll:true});$('feedback').scrollIntoView({block:'nearest'})
+function diagram(q){return q[6]?'<div class="figure">'+figure(q[6])+'</div>':''}
+function explain(q){return q[5].split(' | ').map(s=>'<p>'+s+'</p>').join('')}
+function render(){
+ const {ids,pos,answers,orders}=sessions[mode],total=ids.length,score=ids.filter(i=>answers[i]===1).length
+ $('answered').textContent=Object.keys(answers).length;$('correct').textContent=score;$('third').textContent=total
+ const w=$('workspace')
+ if(pos===total){
+ const missed=ids.filter(i=>answers[i]!==1)
+ w.innerHTML='<h2>Score · '+score+' / '+total+'</h2>'+(missed.length?'<p>Open a question to review your answer and the solution.</p>'+missed.map(i=>{
+ const q=bank[i]
+ return '<details class="review"><summary>'+q[0]+'</summary>'+diagram(q)+'<p>Your answer · '+q[answers[i]]+'</p><b>Correct answer · '+q[1]+'</b>'+explain(q)+'<a href="lab_'+String(labs[i]).padStart(2,'0')+'.html">Review Lab '+labs[i]+' →</a></details>'
+ }).join(''):'<p>All '+total+' correct. Well done!</p>')+'<div class="actions"><button class="btn" id="new">New attempt</button></div>'
+ $('new').onclick=()=>{start();focusQuestion()};return
+ }
+ const id=ids[pos],q=bank[id],answer=answers[id],options=orders[pos]
+ w.innerHTML='<div class="muted">Question '+(pos+1)+' of '+total+' · '+names[groups.findIndex(g=>g.includes(id))]+'</div><div class="progress"><div class="bar" style="width:'+100*(pos+1)/total+'%"></div></div><div class="question" tabindex="-1">'+q[0]+'</div>'+diagram(q)+'<div class="answers">'+options.map((j,k)=>'<button class="choice'+(answer?(j===1?' right':answer===j?' wrong':''):'')+'" data-index="'+j+'" '+(answer?'disabled':'')+'>'+('ABCD'[k])+'. '+q[j]+'</button>').join('')+'</div><div id="feedback" role="status"></div><div class="actions"><button class="btn secondary" id="prev" '+(pos?'':'disabled')+'>← Previous</button><button class="btn" id="next" '+(answer?'':'disabled')+'>'+(pos===total-1?'Finish / Review':'Next →')+'</button></div>'
+ if(answer)$('feedback').innerHTML='<div class="feedback"><b>'+(answer===1?'Correct!':'Correct answer · '+('ABCD'[options.indexOf(1)])+'. '+q[1])+'</b>'+explain(q)+'</div>'
+ w.querySelectorAll('.choice').forEach(b=>b.onclick=()=>{
+ if(answers[id])return
+ answers[id]=+b.dataset.index;render();$('next').focus({preventScroll:true});$('next').scrollIntoView({block:'nearest'})
+ })
+ $('prev').onclick=()=>{sessions[mode].pos--;render();focusQuestion()}
+ $('next').onclick=()=>{sessions[mode].pos++;render();focusQuestion()}
 }
-quiz()
+function focusQuestion(){document.querySelector('.question')?.focus({preventScroll:true});$('workspace').scrollIntoView({block:'start'})}
+$('mixed').onclick=()=>switchMode(-1)
+$('topic').onclick=()=>{if(mode<0)switchMode(0)}
+$('restart').onclick=start
+switchMode(-1)
 </script></body></html>
