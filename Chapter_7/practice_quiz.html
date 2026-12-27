@@ -1,5 +1,84 @@
-<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Physics 101 • Conservation of Energy</title>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Practice Quiz | Chapter 7 · Physics 101</title>
+<link rel="stylesheet" href="../autumn-labs.css?v=1">
 <style>
-*{box-sizing:border-box}body{margin:0;background:#faf5ed;color:#332620;font:16px/1.55 system-ui}main{max-width:1050px;margin:auto;padding:20px}header{background:#582337;color:#fff9eb;padding:28px;border-radius:22px}small{font-weight:750;letter-spacing:1.6px;color:#ffce92}h1,h2{font-family:Georgia;margin:6px 0;line-height:1.13}h1{font-size:clamp(30px,5vw,49px)}button,select{font:inherit;color:inherit;background:white;padding:10px 14px;border:1px solid #decec1;border-radius:12px;cursor:pointer;max-width:100%}nav{display:flex;gap:7px;flex-wrap:wrap;margin:16px 0}button:hover,button.on{background:#853722;color:white}article{background:white;padding:20px;border:1px solid #ebdece;border-radius:18px;min-width:0}.grid{display:grid;grid-template-columns:1.25fr 1fr;gap:14px}svg{width:100%;display:block;background:#fff8ed;border-radius:14px;margin:16px 0;font:15px system-ui}label{display:block;margin:16px 0}input{width:100%;accent-color:#b34c22}b{color:#844123}output{float:right;font-weight:bold;color:#17645c}.answer{background:#e0f2ea;color:#15554f;font-size:19px;font-weight:bold;padding:14px;border-radius:12px;margin:12px 0}.step{padding:10px 0;border-bottom:1px solid #eee0cf}summary{cursor:pointer;font-weight:bold;color:#782939;padding:10px 0}.choice{width:100%;text-align:left;margin:4px 0}button:disabled{opacity:1;cursor:default}.good{background:#dbf1df!important;color:#165d40!important}.bad{background:#ffe3d9!important;color:#89302a!important}footer{margin:20px 0;color:#735e52;font-size:14px}@media(max-width:700px){main{padding:10px}.grid{display:block}article{margin-bottom:10px;padding:14px}nav button{font-size:14px;padding:9px}}
-</style><main><a style="color:#702e29;display:inline-block;margin-bottom:12px" href="./">← Chapter 7 laboratories</a><header><small>PHYSICS 101　 /　 CHAPTER 07</small><h1>Conservation of Energy</h1>Mechanical energy and power　·　g = 10 m/s²</header><nav id=tabs></nav><section id=app></section><footer>Dr. Najwa Al Bouzieh　·　Applied Science University　·　Figures are schematic. Calculations use unrounded values.</footer></main>
-<script src="chapter.js"></script><script>quiz()</script></html>
+*{box-sizing:border-box}body{margin:0;font:16px/1.48 system-ui,sans-serif;min-height:100vh}main,nav{max-width:720px;margin:auto;padding:14px}nav,.row{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap}a{font-weight:700;text-decoration:none}nav{font-size:14px}a:hover{text-decoration:underline}.banner{background:#94442b;border-radius:18px;padding:16px 20px;color:#fff8ed}.banner h1{font-size:clamp(23px,4vw,32px);margin:3px 0;color:white!important;line-height:1.16}.banner b{font-size:12px;letter-spacing:1.4px;color:#ffe4bd}.card{margin:12px 0;padding:clamp(12px,3vw,22px);border:1px solid;border-radius:18px}h2{font-size:clamp(17px,3vw,21px);line-height:1.4;margin:12px 0}p{margin:8px 0}.row{font-weight:700;font-size:15px}progress{width:100%;accent-color:#526344;height:12px}button{font:inherit;cursor:pointer;border:1px solid;border-radius:12px;padding:10px 12px;width:100%;min-height:46px;font-weight:650}button.choice{text-align:left;display:flex;gap:12px;align-items:center;margin:7px 0;background:white!important;color:#492d23!important;border-color:#d9bca4!important}button.choice b{color:#814126}button.choice:enabled:hover{outline:2px solid #94442b}button:disabled{opacity:1;cursor:default}button.choice.good{background:#ddefda!important;border-color:#456c35!important}button.choice.bad{background:#ffe0d3!important;border-color:#a53620!important}button.next{background:#526344!important;color:white!important;margin-top:12px}svg{width:100%;max-width:350px;display:block;background:#fff1df;margin:10px auto;border-radius:14px;font:600 16px system-ui}#feedback:not(:empty),details{padding:12px 0;border-top:1px solid #dbc2ac;margin-top:14px}summary{cursor:pointer;font-weight:650}footer{font-size:13px;text-align:center;padding:12px;color:#705043}button:focus-visible,summary:focus-visible{outline:3px solid #137571}h2:focus{outline:none}@media(max-width:480px){main,nav{padding:9px}.banner{padding:12px}.banner,nav{font-size:13px}button.choice{padding:8px 10px}}
+</style></head><body><header><nav><a href="./">← Chapter 7 labs</a><a href="worked_examples.html">Worked examples</a></nav></header>
+<main><div class="banner"><b>PHYSICS 101 · CHAPTER 7</b><h1>Conservation of Energy</h1>Practice quiz · 10 different questions · g = 10 m/s²</div><section id="app" class="card"></section><footer>Dr. Najwa Al Bouzieh · Applied Science University<br>Figures are schematic. Use unrounded values until the final step.</footer></main>
+<script>
+const $=id=>document.getElementById(id)
+const bank=[
+['A frictionless track drops from 12 m to 4 m. A particle starts from rest. What is its speed at 4 m?','12.65 m/s','15.49 m/s','8.94 m/s','8 m/s','v = √[20(12 − 4)] m/s.',1,12,4],
+['Two blocks of different masses slide from rest through the same vertical drop without friction. Which is faster at the bottom?','Both have the same speed.','The heavier block','The lighter block','It depends on the track length.','Mass cancels from mgh = ½mv².'],
+['An ideal pendulum reaches 2 m/s at its lowest point after release from rest. What was its vertical drop?','0.20 m','0.40 m','2 m','0.10 m','h = v²/(2g) = 4/20 m.',2,2],
+['A particle starts from rest 5 m above B. The smooth loop has radius 1 m. What is its speed at the top (D)?','7.75 m/s','10 m/s','8.94 m/s','6.32 m/s','D is 2 m above B. The drop is 3 m, so v = √60 m/s.',4,5],
+['A block slides 30 m down a ramp, dropping 20 m vertically. A constant 2 N friction force opposes it. What is the work of friction?','−60 J','−40 J','60 J','40 J','Use the distance along the ramp. W = −2 × 30 J.'],
+['A block slides from rest down a smooth ramp of height 0.60 m. The flat floor has μₖ = 0.30. How far does it travel on the floor before stopping?','2 m','0.18 m','0.90 m','6 m','mgh = μₖmgd gives d = h/μₖ.',6,.6],
+['A block slides down a rough 30° incline. Only gravity and the surface forces act. What is the normal force?','mg cos 30°','mg sin 30°','mg','μₖmg','The normal balances the perpendicular component of weight.'],
+['A block slides a distance d along a smooth 30° incline and then compresses a spring by x along the incline. What is the total vertical drop?','(d + x) sin 30°','d sin 30°','d + x','(d − x) sin 30°','Distance along the slope = d + x. | Vertical drop = (d + x) sin 30°.',8,10],
+['A 2 kg block falls from rest onto a vertical spring with k = 1000 N/m. Maximum compression is 20 cm. Find the initial gap d above the uncompressed spring. Ignore air resistance.','0.80 m','1.00 m','1.20 m','0.20 m','20(d + 0.20) = ½(1000)(0.20)². Hence d = 0.80 m.',9,20],
+['At maximum compression of a vertical spring, what must be zero for the falling block at that instant?','Kinetic energy','Acceleration','Spring force','Elastic potential energy','The block momentarily stops. The net force can still be upward.'],
+['A spring has k = 500 N/m and is compressed 15 cm. How much energy is stored?','5.625 J','11.25 J','37.5 J','56.25 J','½kx² = 250(0.15)² J.'],
+['A machine does 500 J of work in 10 s. Find its average power.','50 W','5000 W','5 W','0.02 W','P = 500/10 W.'],
+['A motor draws 600 W of electrical power for 2 h. How much energy does it consume?','4.32 MJ','1.2 MJ','0.60 MJ','8.64 MJ','E = 600 × 7200 J = 4.32 MJ.'],
+['A motor delivers 800 W to lift 40 kg vertically at constant speed. Find the speed.','2 m/s','20 m/s','0.5 m/s','8 m/s','v = P/(mg) = 800/400 m/s.'],
+['A motor pulls a 100 kg block up a smooth 40° incline at constant speed. The cable is parallel to the slope and delivers 746 W. Find the speed along the incline.','1.16 m/s','0.746 m/s','0.974 m/s','7.46 m/s','v = 746/(1000 sin 40°) m/s.',14,746,40],
+['A force acts perpendicular to the instantaneous velocity. What power does this force deliver?','0 W','Fv','−Fv','½Fv','P = Fv cos 90° = 0.']]
+function shuffle(a){a=[...a];for(let i=a.length-1;i;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+
+bank.push(
+['A spring launches a block onto a rough horizontal floor. If you double the compression, how does the stopping distance on the floor change? Assume a smooth launch and constant friction.','It quadruples.','It doubles.','It halves.','It stays the same.','½kx² = fₖd. | Doubling x gives four times the stored energy. The same friction force needs four times the distance to stop the block.'],
+['A sliding cart needs a release height of 2.5 m to complete a smooth loop. A 2 m horizontal patch with μₖ = 0.25 is added before the loop. What minimum release height is now needed?','3.0 m','2.5 m','2.0 m','3.5 m','The extra gravitational energy must replace the work lost to friction. | mgΔh = μₖmgL | Δh = 0.25 × 2 m = 0.50 m | h = 2.5 + 0.50 = 3.0 m.',17],
+['A motor lifts a 30 kg crate vertically at constant speed. What minimum mechanical power is needed to raise it 6 m in 4 s?','450 W','1800 W','300 W','7200 W','Work = mgh = 30 × 10 × 6 = 1800 J. | P = W/t = 1800/4 = 450 W.'],
+['A sliding block starts with 80 J of kinetic energy on a level floor. Friction transfers 30 J to thermal energy. No other force does work. How much kinetic energy remains?','50 J','110 J','30 J','80 J','Friction does negative work on the block. | K final = 80 J − 30 J = 50 J.'])
+const groups=[[0,1,2,3,17],[4,5,6,19],[7,8,9,10,16],[11,12,13,14,15,18]]
+const labs=[1,1,2,3,4,4,4,5,5,5,5,6,6,7,7,6,8,9,10,4]
+function drawSet(){
+ return shuffle(groups.flatMap((ids,i)=>shuffle(ids).slice(0,[3,2,2,3][i])))
+}
+function path(d,c='#553244'){return '<path d="'+d+'" fill="none" stroke="'+c+'" stroke-width="3"/>'}
+function txt(x,y,t){return `<text x="${x}" y="${y}" text-anchor="middle" fill="#492636">${t}</text>`}
+function dot(x,y){return `<circle cx="${x}" cy="${y}" r="8" fill="#bd5023"/>`}
+function figure(i){
+let d='',alt=''
+if(i===1){alt='Track from A at 12 m to B at 4 m';d=path('M40 42 Q85 140 300 140')+dot(40,42)+dot(300,140)+txt(58,24,'A · 12 m')+txt(280,165,'B · 4 m')}
+if(i===2){alt='Pendulum released at A above the lowest point B';d=path('M115 146V26L187 122')+dot(115,146)+dot(187,122)+txt(105,170,'B')+txt(202,113,'A')+path('M205 122H264M130 146H264M251 122V146','#21706c')+txt(278,140,'h')}
+if(i===4){alt='Loop with B at the bottom and D at the top';d=path('M24 32Q76 150 200 150a49 49 0 1 1 .1 0')+dot(24,32)+txt(75,23,'A · 5 m')+txt(200,173,'B')+txt(200,39,'D')+txt(200,107,'R = 1 m')}
+if(i===6){alt='Smooth slope followed by rough floor';d=path('M55 30L190 140')+path('M190 140H321','#b65029')+dot(55,30)+path('M44 30V140H56M32 30H44','#197268')+txt(91,113,'0.60 m')+txt(254,166,'Rough floor')}
+if(i===8){alt='Distances d and x are both measured along the incline';d=path('M38 22L280 162H54')+dot(38,22)+txt(220,154,'30°')+path('M57 12L155 69M54 17L60 7M152 74L158 64M155 69L207 99M204 104L210 94','#197268')+txt(119,29,'d')+txt(197,71,'x')+'<g transform="translate(139 80) rotate(30)">'+path('M0 0h8l5 -12 10 12 10 -12 10 12 10 -12 10 12 10 -12 10 12h10M93 -20V7','#94442b')+'</g>'}
+if(i===9){alt='The block falls through gap d before compressing the spring by x';d=path('M30 150H310M51 48V90M44 48H58M44 90H58M51 90V114M44 114H58')+txt(31,73,'d')+txt(31,109,'x')+path('M65 90H300','#bc8865')+'<rect x="85" y="20" width="68" height="28" rx="4" fill="#edb875"/><rect x="220" y="86" width="68" height="28" rx="4" fill="#edb875"/>'+txt(119,40,'2 kg')+txt(254,106,'2 kg')+txt(119,174,'Release')+txt(254,174,'Compressed');for(let x of [119,254]){let y=x===119?90:114;d+=path('M'+x+' '+y+Array.from({length:12},(_,j)=>' l'+(j%2?-16:16)+' '+(150-y)/12).join(' '),'#197268')}}
+if(i===14){alt='Cable pulls the block uphill parallel to a 40° ramp';d=path('M75 154L244 12M75 154H295')+dot(140,99)+path('M134 74L198 20L183 22M198 20L193 36','#197268')+txt(133,47,'Pull')+txt(138,147,'40°')}
+if(i===17){alt='A rough flat section precedes a smooth loop';d=path('M23 25Q44 143 94 143H246a48 48 0 1 1 .1 0')+dot(23,25)+path('M94 143H184M94 137V149M184 137V149','#b65029')+txt(137,170,'2 m rough')+txt(246,101,'Smooth')}
+return d?'<svg role="img" aria-label="'+alt+'" viewBox="0 0 340 184">'+d+'</svg>':''
+}
+let questions,pos,score,locked,missed
+function quiz(){questions=drawSet();pos=score=0;missed=[];ask()}
+function explanation(q){return q[5].split(' | ').map(s=>'<p>'+s+'</p>').join('')}
+function review({id,answer}){
+ const q=bank[id]
+ return '<details><summary>'+q[0]+'</summary>'+figure(q[6])+'<p>Your answer · '+q[answer]+'</p><b>Correct answer · '+q[1]+'</b>'+explanation(q)+'<a href="lab_'+String(labs[id]).padStart(2,'0')+'.html">Review Lab '+labs[id]+' →</a></details>'
+}
+function ask(){
+ locked=false
+ if(pos===questions.length){
+ $('app').innerHTML='<h2 tabindex="-1">Score · '+score+' / 10</h2>'+(missed.length?'<p>Open a missed question to review your answer and the solution.</p>'+missed.map(review).join(''):'<p>All 10 correct. Well done!</p>')+'<button class="next" onclick="quiz()">New attempt</button><p>Each attempt draws 10 different questions from 20. Questions may return in later attempts.</p>'
+ }else{
+ const q=bank[questions[pos]]
+ $('app').innerHTML='<div class="row"><span>Question '+(pos+1)+' / 10</span><span id="score">Score · '+score+'</span></div><progress aria-label="Questions answered" max="10" value="'+pos+'"></progress><h2 tabindex="-1">'+q[0]+'</h2>'+figure(q[6])+shuffle([1,2,3,4]).map((j,i)=>'<button class="choice" data-index="'+j+'" onclick="pick(this)"><b>'+('ABCD'[i])+'</b><span>'+q[j]+'</span></button>').join('')+'<div id="feedback" role="status"></div>'
+ }
+ document.querySelector('h2').focus({preventScroll:true});window.scrollTo(0,0)
+}
+function pick(btn){
+ if(locked)return
+ locked=true
+ const id=questions[pos],q=bank[id],answer=+btn.dataset.index,ok=answer===1
+ if(ok)score++;else missed.push({id,answer})
+ $('score').textContent='Score · '+score
+ document.querySelector('progress').value=pos+1
+ document.querySelectorAll('.choice').forEach(b=>{b.disabled=true;if(+b.dataset.index===1)b.classList.add('good');else if(b===btn)b.classList.add('bad')})
+ $('feedback').innerHTML='<b>'+(ok?'Correct!':'Correct answer · '+q[1])+'</b>'+explanation(q)+'<button class="next">'+(pos===9?'See score':'Next question')+' →</button>'
+ const next=document.querySelector('.next')
+ next.onclick=()=>{pos++;ask()};next.focus({preventScroll:true});$('feedback').scrollIntoView({block:'nearest'})
+}
+quiz()
+</script></body></html>
