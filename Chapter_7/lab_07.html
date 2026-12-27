@@ -1,5 +1,177 @@
-<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Physics 101 • Conservation of Energy</title>
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Motors and Lifting | Chapter 7 · Physics 101</title>
+<link rel="stylesheet" href="../autumn-labs.css?v=1">
 <style>
-*{box-sizing:border-box}body{margin:0;background:#faf5ed;color:#332620;font:16px/1.55 system-ui}main{max-width:1050px;margin:auto;padding:20px}header{background:#582337;color:#fff9eb;padding:28px;border-radius:22px}small{font-weight:750;letter-spacing:1.6px;color:#ffce92}h1,h2{font-family:Georgia;margin:6px 0;line-height:1.13}h1{font-size:clamp(30px,5vw,49px)}button,select{font:inherit;color:inherit;background:white;padding:10px 14px;border:1px solid #decec1;border-radius:12px;cursor:pointer;max-width:100%}nav{display:flex;gap:7px;flex-wrap:wrap;margin:16px 0}button:hover,button.on{background:#853722;color:white}article{background:white;padding:20px;border:1px solid #ebdece;border-radius:18px;min-width:0}.grid{display:grid;grid-template-columns:1.25fr 1fr;gap:14px}svg{width:100%;display:block;background:#fff8ed;border-radius:14px;margin:16px 0;font:15px system-ui}label{display:block;margin:16px 0}input{width:100%;accent-color:#b34c22}b{color:#844123}output{float:right;font-weight:bold;color:#17645c}.answer{background:#e0f2ea;color:#15554f;font-size:19px;font-weight:bold;padding:14px;border-radius:12px;margin:12px 0}.step{padding:10px 0;border-bottom:1px solid #eee0cf}summary{cursor:pointer;font-weight:bold;color:#782939;padding:10px 0}.choice{width:100%;text-align:left;margin:4px 0}button:disabled{opacity:1;cursor:default}.good{background:#dbf1df!important;color:#165d40!important}.bad{background:#ffe3d9!important;color:#89302a!important}footer{margin:20px 0;color:#735e52;font-size:14px}@media(max-width:700px){main{padding:10px}.grid{display:block}article{margin-bottom:10px;padding:14px}nav button{font-size:14px;padding:9px}}
-</style><main><a style="color:#702e29;display:inline-block;margin-bottom:12px" href="./">← Chapter 7 laboratories</a><header><small>PHYSICS 101　 /　 CHAPTER 07</small><h1>Conservation of Energy</h1>Mechanical energy and power　·　g = 10 m/s²</header><nav id=tabs></nav><section id=app></section><footer>Dr. Najwa Al Bouzieh　·　Applied Science University　·　Figures are schematic. Calculations use unrounded values.</footer></main>
-<script src="chapter.js"></script><script>lab(13)</script></html>
+*{box-sizing:border-box}body{margin:0;font:16px/1.5 system-ui,sans-serif}main,nav{max-width:1050px;margin:auto;padding:16px}nav,.row{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}nav{font-size:14px;font-weight:700}a{text-decoration:none;font-weight:700}a:hover{text-decoration:underline}
+.lab-hero{background:#94442b;color:#fff8ed;padding:clamp(18px,3vw,30px);border-radius:20px}.lab-hero h1{color:#fff8ed!important;font-size:clamp(30px,5vw,48px);line-height:1.1;margin:8px 0}.lab-hero b{font-size:13px;letter-spacing:1.5px;color:#ffe4bd}
+.card,details{border:1px solid;border-radius:18px;margin:16px 0;padding:clamp(14px,2.4vw,24px)}h2,summary{font-size:clamp(19px,3vw,23px);line-height:1.35;margin:0;color:#71382d;font-weight:750}p{margin:9px 0}summary{cursor:pointer}button{font:inherit;font-weight:650;border-radius:11px;padding:9px 14px;min-height:44px;border:1px solid #bf9679;cursor:pointer;touch-action:manipulation}button.choice{background:#fffdf8;color:#683530}button.choice[aria-pressed=true],button.choice:hover{background:#682d32;color:white}button:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid #00746b;outline-offset:3px}
+.options{display:flex;gap:8px;flex-wrap:wrap}.options button{flex:auto}.feedback{font-weight:600;color:#4d612f;margin:10px 0 0}.feedback:empty{display:none}
+.grid{display:grid;grid-template-columns:1.65fr 1fr;gap:22px;margin-top:16px}.grid>*{min-width:0}svg{display:block;width:100%;background:#fff6e5;border:1px solid #e6ceb2;border-radius:14px;font:600 16px system-ui;fill:#51372c}.controls{padding:15px;border-radius:14px;background:#f6e9da}label{display:block;font-weight:650;margin-top:14px}output{float:right;padding:0 7px;border-radius:6px}input{display:block;width:100%;height:30px;margin:4px 0;accent-color:#94442b}.controls .options button{padding:7px;font-size:15px}
+#go{flex:1;background:#526344;border-color:#435336}.run{margin:10px 0}.read{font-variant-numeric:tabular-nums;font-weight:700}.energy{display:flex;overflow:hidden;border-radius:9px;background:#bc571f;height:14px;margin:9px 0}#potential{background:#246a69}.ug{color:#206664}.ke{color:#9a4115}.small,footer{font-size:14px;color:#674f42}.formula,.result{padding:12px;border-radius:10px;font-size:18px;font-weight:650;margin-top:12px}.mathline{border-bottom:1px solid #dcc5ac;padding:9px 0}footer{margin:22px 0}.links{margin-top:14px;gap:16px;justify-content:space-evenly}
+@media(max-width:730px){.grid{grid-template-columns:1fr;gap:12px}main,nav{padding:10px}nav{font-size:12px}.card{margin:12px 0}.row{gap:6px}.options button{font-size:14px;padding:8px}.read{font-size:14px}svg{font-size:18px}.controls{padding:12px}}
+.points button.choice.selected[aria-pressed=true],.options button.choice.selected[aria-pressed=true]{background:#682d32!important;color:#fff!important;border-color:#682d32!important}
+#go{background:#526344!important;color:white!important}#scene{font-size:17px}#label{min-height:1.5em}#dot{fill:#bf491f;stroke:#843119;stroke-width:2}.controls p{margin:14px 0}.controls button{width:100%}.result:empty{display:none}#hold{display:flex;gap:8px;align-items:center;font-weight:500}#stop{width:20px;height:20px;flex:none}.mathline{overflow-wrap:anywhere}.small{font-size:15px}.read{gap:6px}#challenge button{font-size:16px}
+.points{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:10px 0}.points button{padding:6px}.points span{display:block;font-size:14px}table{width:100%;border-collapse:collapse;text-align:center;font-variant-numeric:tabular-nums}th,td{padding:9px 3px;border-bottom:1px solid #decbb4}tr.current{background:#dce9db;font-weight:700}#scene{font-size:18px}.controls p{margin:9px 0} @media(max-width:460px){table{font-size:14px}.points button{padding:4px}} #modes{margin-top:15px}#modes button{flex:1 1 130px}#modes small{display:block;font-size:13px}#thermal{background:#775277}.heat{color:#70436f}.energy{background:#bc571f}#potential,#thermal{flex:none}.legend{display:flex;justify-content:space-between;gap:5px;text-align:center;font-size:15px}.legend strong{display:block;font-variant-numeric:tabular-nums}.legend div{flex:1}#scene{font-size:19px}.roughText{color:#983b19}.controls .options button{width:auto}.row.run button{padding:10px}.row.run{flex-wrap:wrap}#label{min-height:3em}#notes{line-height:1.6}.controls [hidden]{display:none}#modeNote{margin-bottom:0}#question{max-width:800px}#demo{margin-top:10px}@media(max-width:500px){#modes button{flex:1 1 0;padding:8px 3px;font-size:13px}#modes{gap:4px}.legend{font-size:13px}.options button{min-width:0}.row.run button{font-size:14px}} #springBar{background:#775277}#thermal{background:#986420}#stages{margin:12px 0}#stages button{padding:8px 6px;font-size:14px}.legend{flex-wrap:wrap}.legend div{min-width:65px}#label{margin:8px 0}#scene{font-size:18px}#rule{font-weight:650;margin:9px 0}#status{min-height:1.5em}#problem{max-width:760px}.controls output{font-size:15px}#readings{margin-top:10px}#summary{margin-top:8px}#energyTotal{margin-bottom:0}#units{font-size:14px}@media(max-width:400px){#stages button{font-size:13px}.controls label{font-size:15px}} #scene{font-size:17px}#modes button{flex:1 1 0}#modes{gap:8px}.readings{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}.readings div{padding:10px;border-radius:10px;background:#f5e6d4;text-align:center;font-size:14px}.readings strong{display:block;color:#6c3033;font-size:18px;font-variant-numeric:tabular-nums}.controls label{clear:both}.controls output{background:none!important}#timeline{margin:0}#label{min-height:0}#label:empty{margin:0}#clock{font-variant-numeric:tabular-nums}#explain{margin-top:15px}#go{min-width:85px}.controls button{margin-top:8px}.equations div{padding:10px 0;border-bottom:1px solid #dac5ae}.equations div:last-child{font-weight:bold;color:#325442;border:0}#challenge button{font-size:15px}#settings{margin-bottom:0}#scene text{font-family:system-ui,sans-serif} #angleBox[hidden]{display:none}#scene{font-size:18px}.controls output{float:right}#summary{line-height:1.6}.readings strong{font-size:17px}.grid{align-items:start}table{font-size:15px}th,td{padding:9px 2px}#label:empty{min-height:0}#label{min-height:0}#extra[hidden]{display:none}@media(max-width:400px){table{font-size:13px}} </style></head><body>
+<header><nav><a href="../">PHYSICS 101 / LABS</a><a href="./">Chapter 7</a><a href="practice_quiz.html">Quiz →</a></nav></header>
+<main>
+
+
+
+
+
+<div class="lab-hero"><b>CHAPTER 7 · LABORATORY 07</b><h1>Motors and lifting</h1>How fast can a motor lift a load at constant power?</div>
+<div class="options" id="modes"><button class="choice"><small>Example 13</small>Vertical lift</button><button class="choice"><small>Example 14</small>Smooth ramp</button></div>
+<section class="card"><h2>01 · Make a prediction</h2><p id="question"></p>
+<div class="options" id="predict"></div><p id="response" class="feedback" role="status"></p></section>
+<section class="card"><div class="row"><h2 id="title">02 · Follow the load</h2><span class="small">g = 10 m/s²</span></div>
+<p id="intro"></p><div class="grid"><div>
+<svg id="scene" viewBox="0 0 440 322" role="img" aria-label="Motor lifting a load"></svg>
+<div class="row run"><button id="go">▶ Start</button><button id="reset" class="choice">↺ Reset</button></div>
+<div class="row read"><span>Elapsed time</span><span id="clock"></span></div>
+<input type="range" id="timeline" min="0" max="1000" value="0" aria-label="Move through the experiment">
+<div id="readings" class="readings"><div><span id="name1"></span><strong id="read1"></strong></div><div><span id="name2"></span><strong id="read2"></strong></div></div>
+<p id="status" class="read"></p><p class="feedback" role="status" id="label"></p></div>
+<div class="controls"><strong>Adjust the experiment</strong>
+<label><span id="nameA"></span><output id="oa"></output><input type="range" id="a" step="10"></label>
+<label><span id="nameB"></span><output id="ob"></output><input type="range" id="b"></label>
+<label id="angleBox">Ramp angle <output id="oc"></output><input type="range" min="10" max="80" value="40" id="angle" aria-label="Ramp angle in degrees"></label><p class="small" id="tip"></p>
+<p class="small">The timer shows the physical time. Playback is scaled for viewing. Drag the slider to inspect any moment.</p>
+<button class="choice" id="restore">Restore lecture values</button></div></div></section>
+<section class="card"><h2>03 · Explain the result</h2>
+<div class="formula" id="formula"></div>
+<p id="explain"></p>
+<details id="settings"><summary>Calculate with my settings</summary><div class="equations" id="steps"></div></details>
+
+<details id="extra"><summary>Which route reaches the same height first?</summary>
+<p>Use the same load and motor power for both routes. Raise the load by 1 m, ignoring friction.</p>
+<table><thead><tr><th>Route</th><th>Travel</th><th>Speed along path</th><th>Time</th></tr></thead><tbody id="routes"></tbody></table>
+<p>Both routes require the same work, mg × 1 m. The ramp lets the load travel faster, but the path is longer. The time is the same.</p></details>
+<details><summary>Why does a constant speed still require power?</summary>
+<p>At constant speed, kinetic energy stays the same. The motor does positive work while gravity does equally much negative work. The load gains gravitational potential energy.</p>
+<div class="formula">P = mg × vertical speed</div>
+<p>We use the motor’s mechanical output power and assume an ideal cable. The simulation shows steady motion and leaves out starting and braking.</p></details>
+</section>
+<section class="card"><h2 id="example"></h2><p id="problem"></p>
+<details id="solution"><summary>Show the solution step by step</summary><div id="worked" class="equations"></div></details>
+<button id="demo" class="choice">Run the lecture example</button></section>
+<section class="card"><h2>05 · Quick check</h2><p id="check"></p>
+<div id="challenge" class="options"></div><p id="answer" class="feedback" role="status"></p></section>
+<div class="row links"><a href="lab_06.html">← Lab 6 · Power</a><a href="worked_examples.html">Worked examples</a><a href="practice_quiz.html">Practice quiz →</a></div>
+<footer>Dr. Najwa Al Bouzieh · Applied Science University</footer></main>
+<script>
+
+
+
+
+const el=id=>document.getElementById(id),put=(id,t)=>el(id).textContent=t,attr=(id,k,v)=>el(id).setAttribute(k,v)
+function choose(id,feedback,options){
+ const buttons=[...el(id).children]
+ buttons.forEach((btn,i)=>{btn.onclick=()=>{buttons.forEach(b=>{b.classList.toggle('selected',btn===b);b.setAttribute('aria-pressed',btn===b)});put(feedback,options[i])}})
+}
+
+
+
+
+let ramp=false,P,m,theta,sin,T,v,pos=0,running=false,frame
+const num=n=>n.toLocaleString('en-US',{maximumFractionDigits:3})
+const paint=(id,arr)=>el(id).innerHTML=arr.map(v=>'<div>'+v+'</div>').join('')
+function question(id,answers,dest,hints){
+ put(dest,'');el(id).innerHTML=answers.map(s=>'<button class="choice">'+s+'</button>').join('');choose(id,dest,hints)
+}
+
+const radians=t=>t*Math.PI/180
+function solution(power,mass,angle){
+ const pull=mass*10*Math.sin(radians(angle))
+ return ['Constant speed on a straight path gives a = 0.',angle===90?'Vertical forces balance. T − mg = 0.':'Along the slope, T − mg sin θ = 0.',angle===90?'T = '+mass+' × 10 = '+mass*10+' N':'T = '+mass+' × 10 × sin '+angle+'° ≈ '+pull.toFixed(2)+' N','The cable pulls parallel to the motion.','P = Tv','v = P / T','v = '+power+' / '+pull.toFixed(2)+' ≈ '+(power/pull).toFixed(2)+' m/s']
+}
+function select(i){
+ ramp=!!i
+ ;[...el('modes').children].forEach((b,j)=>{b.setAttribute('aria-pressed',i===j);b.classList.toggle('selected',i===j)})
+ document.querySelectorAll('details').forEach(d=>d.open=false)
+ put('question',ramp?'The motor pulls the same load at the same power. If the ramp becomes steeper, what happens to the speed along it?':'The motor lifts a heavier load with the same output power. What happens to the steady lifting speed?')
+ if(ramp)question('predict',['It increases','It decreases','It stays the same'],'response',['A steeper ramp needs more tension. What happens to v = P / T?','Correct. More of the weight acts along the slope, so the motor pulls more slowly.','Vertical speed stays the same. Try comparing the speed along two different slopes.'])
+ else question('predict',['It increases','It decreases','It stays the same'],'response',['A heavier load requires more force. Try dividing the same power by a larger force.','Correct. The heavier load needs greater tension, leaving a lower speed at the same power.','Each run has a constant speed, but the speed changes when you change the mass.'])
+ put('title',ramp?'02 · Pull up the ramp':'02 · Lift vertically')
+ put('intro',ramp?'The cable pulls parallel to a frictionless ramp. Watch the load move 3 m along the slope. Compare that distance with its vertical rise.':'The motor raises the load through 3 m at constant speed. Watch the clock, then change only the mass and run it again.')
+ put('name1','Cable tension');put('name2',ramp?'Speed along ramp':'Lifting speed')
+ put('nameA','Output power');put('nameB','Load mass')
+ Object.assign(el('a'),{min:100,max:1600,step:1,value:ramp?746:800})
+ Object.assign(el('b'),{min:10,max:150,step:5,value:ramp?100:40})
+ attr('a','aria-label','Mechanical power in watts');attr('b','aria-label','Load mass in kilograms')
+ el('angleBox').hidden=el('extra').hidden=!ramp;el('angle').value=40
+ put('tip',ramp?'Try 30° and 60° with the same power and mass. Compare the speed along the ramp and the vertical speed.':'Double the mass from 40 to 80 kg. Can you predict how long the lift will take?')
+ put('formula',ramp?'T = mg sin θ　·　v = P / T':'T = mg　·　v = P / T')
+ put('explain',ramp?'The ramp balances the component of weight perpendicular to its surface. The cable balances the component parallel to the slope, mg sin θ. The vertical speed is v sin θ.':'The cable tension T balances the weight mg. The motor delivers power P = Tv, so doubling the mass halves the lifting speed at fixed power.')
+ put('example','04 · Example '+(13+i)+' from your slides')
+ put('problem',ramp?'A 746 W motor pulls a 100 kg load up a smooth 40° incline at constant speed. Find the speed along the incline.':'An 800 W motor lifts a 40 kg block vertically at constant speed. Find its lifting speed.')
+ paint('worked',ramp?solution(746,100,40):solution(800,40,90))
+ if(ramp){
+ put('check','A 100 kg block moves up a smooth 30° ramp at constant speed. What tension acts parallel to the ramp?')
+ question('challenge',['500 N','866 N','1000 N'],'answer',['Correct. T = 1000 sin 30° = 500 N.','That is the perpendicular component. The cable is parallel to the ramp.','That is the full weight. Find its component along the ramp.'])
+ }else{
+ put('check','An 800 W motor lifts an 80 kg load vertically at constant speed. How fast does it move?')
+ question('challenge',['1 m/s','2 m/s','10 m/s'],'answer',['Correct. The tension is 800 N, so v = 800 / 800 = 1 m/s.','That was the speed with a 40 kg load. The mass has doubled.','Use the weight, 80 × 10 N, for the tension.'])
+ }
+ setup()
+}
+const teal='#17655f',rust='#994222',ink='#513126'
+const line=(x,y,X,Y,c,w=2,d='')=>'<path d="M'+x+' '+y+'L'+X+' '+Y+'" stroke="'+c+'" stroke-width="'+w+'" stroke-dasharray="'+d+'"/>'
+const text=(x,y,t,c=ink)=>'<text x="'+x+'" y="'+y+'" text-anchor="middle" fill="'+c+'">'+t+'</text>'
+function draw(){
+ const s=3*pos,h=s*sin,t=s/v
+ el('timeline').value=Math.round(1000*pos);attr('timeline','aria-valuetext',s.toFixed(2)+' metres along path')
+ put('clock',t.toFixed(2)+' / '+(3/v).toFixed(2)+' s')
+ const x=ramp?83:190,y=258,cos=Math.cos(radians(theta)),L=192,p=pos*L
+ let g='<rect x="0" y="0" width="440" height="322" fill="#fff6e5"/>'
+ if(ramp){
+ g+=line(x,y,350,y,'#ad8a68',2,'5 4')
+ g+='<path d="M'+(x+49)+' '+y+' A49 49 0 0 0 '+(x+49*cos)+' '+(y-49*sin)+'" fill="none" stroke="'+rust+'" stroke-width="2"/>'
+ g+=text(130,284,theta+'°',rust)
+ }else g+=line(75,258,355,258,'#ad8a68',2,'5 4')
+ g+=line(x+p*cos,y-p*sin,391,y-p*sin,'#a07858',1.5,'5 5')
+ g+=line(388,y,388,y-p*sin,rust,3)+line(380,y,396,y,rust)+line(380,y-p*sin,396,y-p*sin,rust)
+ g+='<g transform="translate('+x+' '+y+') rotate('+(-theta)+')">'
+ if(ramp)g+=line(-30,0,245,0,teal,5)
+ g+=line(p,-23,233,-23,ink,3)+'<circle cx="233" cy="-23" r="14" fill="#71332e" stroke="#4e2022" stroke-width="2"/><circle cx="233" cy="-23" r="5" fill="#f7dbc1"/>'
+ g+='<rect x="'+(p-20)+'" y="-43" width="40" height="40" rx="5" fill="'+teal+'"/>'+line(p-14,-37,p+14,-9,'#86b9ad')+line(p-14,-9,p+14,-37,'#86b9ad')
+ g+='<path d="M'+(p-13)+' -54h28l-7 -6m7 6l-7 6" fill="none" stroke="'+rust+'" stroke-width="3"/></g>'
+ g+=text(324,31,m+' kg · '+P+' W')+text(324,58,'Rise '+h.toFixed(2)+' m',rust)
+ g+=text(220,309,(ramp?'Along ramp':'Lifted')+' · '+s.toFixed(2)+' m',teal)
+ el('scene').innerHTML=g;attr('scene','aria-label','Distance along the path '+s.toFixed(2)+' m. Vertical rise '+h.toFixed(2)+' m.')
+ put('read1',T.toFixed(2)+' N');put('read2',v.toFixed(2)+' m/s')
+ put('status',ramp?'Vertical speed = '+(P/(m*10)).toFixed(3)+' m/s':'Weight = '+m*10+' N')
+}
+function stop(p,msg){
+ cancelAnimationFrame(frame);running=false;pos=p;draw()
+ put('go',p===0?'▶ Start':p===1?'▶ Replay':'▶ Continue')
+ put('label',msg??(p===1?'The load travelled 3 m in '+(3/v).toFixed(2)+' s and gained '+num(3*T)+' J of potential energy.':''))
+}
+function setup(){
+ P=+el('a').value;m=+el('b').value;theta=ramp?+el('angle').value:90;sin=Math.sin(radians(theta));T=m*10*sin;v=P/T
+ put('oa',P+' W');put('ob',m+' kg');put('oc',theta+'°')
+ paint('steps',solution(P,m,theta))
+ if(ramp)el('routes').innerHTML=[['Vertical',1,P/(10*m)],['Ramp',1/sin,v]].map(([name,d,s])=>'<tr><th>'+name+'</th><td>'+d.toFixed(2)+' m</td><td>'+s.toFixed(3)+' m/s</td><td>'+(10*m/P).toFixed(3)+' s</td></tr>').join('')
+ stop(0)
+}
+function play(){
+ if(running){stop(pos,'Paused. Drag the slider or continue.');return}
+ if(pos===1)stop(0)
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches){stop(1);return}
+ const initial=pos,begin=performance.now(),duration=Math.max(2200,Math.min(12000,3600/v))
+ running=true;put('go','Ⅱ Pause');put('label','')
+ function tick(now){
+ pos=Math.min(1,initial+Math.max(0,now-begin)/duration)
+ if(pos===1){stop(1);return}
+ draw();frame=requestAnimationFrame(tick)
+ }
+ frame=requestAnimationFrame(tick)
+}
+;[...el('modes').children].forEach((b,i)=>b.onclick=()=>select(i))
+el('timeline').oninput=()=>stop(+el('timeline').value/1000)
+el('a').oninput=el('b').oninput=el('angle').oninput=setup
+el('go').onclick=play;el('reset').onclick=()=>stop(0);el('restore').onclick=()=>select(+ramp)
+el('demo').onclick=()=>{select(+ramp);el('scene').scrollIntoView({block:'center'});play()}
+select(0)
+</script></body></html>
+
