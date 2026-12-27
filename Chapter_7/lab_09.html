@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Loop Rescue | Chapter 7 · Physics 101</title>
+<link rel="stylesheet" href="../autumn-labs.css?v=1">
+<style>
+*{box-sizing:border-box}body{margin:0;font:16px/1.5 system-ui,sans-serif}main,nav{max-width:1050px;margin:auto;padding:16px}nav,.row{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}nav{font-size:14px;font-weight:700}a{text-decoration:none;font-weight:700}a:hover{text-decoration:underline}
+.lab-hero{background:#94442b;color:#fff8ed;padding:clamp(18px,3vw,30px);border-radius:20px}.lab-hero h1{color:#fff8ed!important;font-size:clamp(30px,5vw,48px);line-height:1.1;margin:8px 0}.lab-hero b{font-size:13px;letter-spacing:1.5px;color:#ffe4bd}
+.card,details{border:1px solid;border-radius:18px;margin:16px 0;padding:clamp(14px,2.4vw,24px)}h2,summary{font-size:clamp(19px,3vw,23px);line-height:1.35;margin:0;color:#71382d;font-weight:750}p{margin:9px 0}summary{cursor:pointer}button{font:inherit;font-weight:650;border-radius:11px;padding:9px 14px;min-height:44px;border:1px solid #bf9679;cursor:pointer;touch-action:manipulation}button.choice{background:#fffdf8;color:#683530}button.choice[aria-pressed=true],button.choice:hover{background:#682d32;color:white}button:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid #00746b;outline-offset:3px}
+.options{display:flex;gap:8px;flex-wrap:wrap}.options button{flex:auto}.feedback{font-weight:600;color:#4d612f;margin:10px 0 0}.feedback:empty{display:none}
+.grid{display:grid;grid-template-columns:1.65fr 1fr;gap:22px;margin-top:16px}.grid>*{min-width:0}svg{display:block;width:100%;background:#fff6e5;border:1px solid #e6ceb2;border-radius:14px;font:600 16px system-ui;fill:#51372c}.controls{padding:15px;border-radius:14px;background:#f6e9da}label{display:block;font-weight:650;margin-top:14px}output{float:right;padding:0 7px;border-radius:6px}input{display:block;width:100%;height:30px;margin:4px 0;accent-color:#94442b}.controls .options button{padding:7px;font-size:15px}
+#go{flex:1;background:#526344;border-color:#435336}.run{margin:10px 0}.read{font-variant-numeric:tabular-nums;font-weight:700}.energy{display:flex;overflow:hidden;border-radius:9px;background:#bc571f;height:14px;margin:9px 0}#potential{background:#246a69}.ug{color:#206664}.ke{color:#9a4115}.small,footer{font-size:14px;color:#674f42}.formula,.result{padding:12px;border-radius:10px;font-size:18px;font-weight:650;margin-top:12px}.mathline{border-bottom:1px solid #dcc5ac;padding:9px 0}footer{margin:22px 0}.links{margin-top:14px;gap:16px;justify-content:space-evenly}
+@media(max-width:730px){.grid{grid-template-columns:1fr;gap:12px}main,nav{padding:10px}nav{font-size:12px}.card{margin:12px 0}.row{gap:6px}.options button{font-size:14px;padding:8px}.read{font-size:14px}svg{font-size:18px}.controls{padding:12px}}
+.points button.choice.selected[aria-pressed=true],.options button.choice.selected[aria-pressed=true]{background:#682d32!important;color:#fff!important;border-color:#682d32!important}
+#go{background:#526344!important;color:white!important}#scene{font-size:17px}#label{min-height:1.5em}#dot{fill:#bf491f;stroke:#843119;stroke-width:2}.controls p{margin:14px 0}.controls button{width:100%}.result:empty{display:none}#hold{display:flex;gap:8px;align-items:center;font-weight:500}#stop{width:20px;height:20px;flex:none}.mathline{overflow-wrap:anywhere}.small{font-size:15px}.read{gap:6px}#challenge button{font-size:16px}
+.points{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:10px 0}.points button{padding:6px}.points span{display:block;font-size:14px}table{width:100%;border-collapse:collapse;text-align:center;font-variant-numeric:tabular-nums}th,td{padding:9px 3px;border-bottom:1px solid #decbb4}tr.current{background:#dce9db;font-weight:700}#scene{font-size:18px}.controls p{margin:9px 0} @media(max-width:460px){table{font-size:14px}.points button{padding:4px}} #modes{margin-top:15px}#modes button{flex:1 1 130px}#modes small{display:block;font-size:13px}#thermal{background:#775277}.heat{color:#70436f}.energy{background:#bc571f}#potential,#thermal{flex:none}.legend{display:flex;justify-content:space-between;gap:5px;text-align:center;font-size:15px}.legend strong{display:block;font-variant-numeric:tabular-nums}.legend div{flex:1}#scene{font-size:19px}.roughText{color:#983b19}.controls .options button{width:auto}.row.run button{padding:10px}.row.run{flex-wrap:wrap}#label{min-height:3em}#notes{line-height:1.6}.controls [hidden]{display:none}#modeNote{margin-bottom:0}#question{max-width:800px}#demo{margin-top:10px}@media(max-width:500px){#modes button{flex:1 1 0;padding:8px 3px;font-size:13px}#modes{gap:4px}.legend{font-size:13px}.options button{min-width:0}.row.run button{font-size:14px}} #springBar{background:#775277}#thermal{background:#986420}#stages{margin:12px 0}#stages button{padding:8px 6px;font-size:14px}.legend{flex-wrap:wrap}.legend div{min-width:65px}#label{margin:8px 0}#scene{font-size:18px}#rule{font-weight:650;margin:9px 0}#status{min-height:1.5em}#problem{max-width:760px}.controls output{font-size:15px}#readings{margin-top:10px}#summary{margin-top:8px}#energyTotal{margin-bottom:0}#units{font-size:14px}@media(max-width:400px){#stages button{font-size:13px}.controls label{font-size:15px}} #scene{font-size:17px}#modes button{flex:1 1 0}#modes{gap:8px}.readings{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}.readings div{padding:10px;border-radius:10px;background:#f5e6d4;text-align:center;font-size:14px}.readings strong{display:block;color:#6c3033;font-size:18px;font-variant-numeric:tabular-nums}.controls label{clear:both}.controls output{background:none!important}#timeline{margin:0}#label{min-height:0}#label:empty{margin:0}#clock{font-variant-numeric:tabular-nums}#explain{margin-top:15px}#go{min-width:85px}.controls button{margin-top:8px}.equations div{padding:10px 0;border-bottom:1px solid #dac5ae}.equations div:last-child{font-weight:bold;color:#325442;border:0}#challenge button{font-size:15px}#settings{margin-bottom:0}#scene text{font-family:system-ui,sans-serif} #angleBox[hidden]{display:none}#scene{font-size:18px}.controls output{float:right}#summary{line-height:1.6}.readings strong{font-size:17px}.grid{align-items:start}table{font-size:15px}th,td{padding:9px 2px}#label:empty{min-height:0}#label{min-height:0}#extra[hidden]{display:none}@media(max-width:400px){table{font-size:13px}} </style></head><body>
+<header><nav><a href="../">PHYSICS 101 / LABS</a><a href="./">Chapter 7</a><a href="practice_quiz.html">Quiz →</a></nav></header>
+<main>
+<section class="lab-hero"><b>CHAPTER 7 · LAB 09 · OPTIONAL CHALLENGE</b><h1>Can you save the ride?</h1><p>Find the lowest release height that keeps the cart touching the track all the way around the loop.</p></section>
+<section class="card"><h2>01 · Test the same height twice</h2>
+<p>Release the cart at 2.5 m on the smooth track. Then switch to the rough patch without changing the height. Will it still make it?</p>
+<div class="options" id="modes"><button class="choice">1 · Smooth track</button><button class="choice">2 · Rough patch</button></div>
+<div class="grid"><div>
+<svg viewBox="0 0 490 300" role="img" aria-label="A curved ramp leads to a two metre flat section and then a smooth circular loop of radius one metre. The cart travels to the right.">
+<defs><pattern id="stripe" width="8" height="8" patternUnits="userSpaceOnUse"><path d="M0 8L8 0" stroke="#a4421b" stroke-width="4"/></pattern></defs>
+<g stroke="#dbbea0" stroke-dasharray="5 5"><path d="M42 78H454M42 138H454M42 198H454"/></g>
+<g text-anchor="end"><text x="38" y="84">3 m</text><text x="38" y="144">2 m</text><text x="38" y="204">1 m</text><text x="38" y="264">0</text></g>
+<g fill="none" stroke="#614238" stroke-width="5"><path id="ramp"/><circle cx="386" cy="198" r="60"/></g>
+<rect id="patch" x="202" y="255" width="120" height="12" fill="url(#stripe)"/>
+<path d="M202 250V269M322 250V269" stroke="#614238" stroke-width="2"/>
+<g text-anchor="middle"><text x="262" y="289" id="floor"></text><text x="386" y="204">R = 1 m</text><text x="386" y="115">Top</text><text x="218" y="33" id="height"></text></g>
+<circle id="cart" r="9" fill="#aa411b" stroke="#fff" stroke-width="2"/>
+</svg>
+<div class="row run"><button id="go">Release</button><button id="reset">Reset</button></div>
+<div class="row read"><span id="speed"></span><span id="normal"></span></div>
+<p id="state" class="feedback" role="status"></p></div>
+<div class="controls"><label for="h">Release height <output id="value"></output></label><input type="range" id="h" min="20" max="38" step="1" value="25">
+<p id="surface"></p><p>Cart mass · 1 kg<br>Loop radius · 1 m<br>Gravity · 10 m/s²</p><b id="score"></b><p id="best"></p></div></div>
+<p class="small">The dot represents a sliding cart released from rest. Only the marked flat section can have friction. Playback is slowed down and freezes if the cart loses contact.</p></section>
+<section class="card"><h2>02 · Where did the energy go?</h2>
+<div class="energy" style="background:#9c481f"><div id="potential"></div><div id="kinetic" style="background:#754261"></div></div>
+<div class="row read"><span class="ug" id="u"></span><span style="color:#754261" id="k"></span><span class="ke" id="q"></span></div>
+<p id="total"></p><p>The track can push the cart toward the centre. If staying on the circle would require the track to pull, the cart leaves it. Watch the normal force N as the cart climbs.</p></section>
+<details><summary>03 · Find the minimum height step by step</summary><div id="steps" class="equations"></div><p>At the limiting height, gravity alone supplies the inward force at the top. The cart still has speed when N = 0. On the way down, its speed increases and contact is maintained.</p></details>
+<section class="card"><h2>04 · One last prediction</h2><p>Suppose the rough section doubles from 2 m to 4 m, with μₖ = 0.25. How much higher must you start compared with the 2 m patch?</p><div class="options" id="answers"><button>0.25 m</button><button>0.50 m</button><button>1.00 m</button></div><p class="feedback" id="reply" role="status"></p></section>
+<div class="row links"><a href="lab_08.html">← Lab 8 · Spring target</a><a href="lab_03.html">Review Lab 3</a><a href="practice_quiz.html">Practice quiz →</a></div></main>
+<script>
+const $=id=>document.getElementById(id),put=(id,s)=>$(id).textContent=s,fmt=x=>x.toFixed(2)
+let rough=false,H,B,loss,limit,frames,time,playing,raf,origin
+const best=[Infinity,Infinity],modes=[...$('modes').children]
+function record(){
+ // Segment travel times from arc length and energy. Quadratic spacing resolves the release from rest.
+ frames=[];let t=0
+ function add(x,y,q,n=null){
+ const v=Math.sqrt(Math.max(0,20*(H-y)-2*q)),prev=frames.at(-1)
+ if(prev)t+=2*Math.hypot(x-prev.x,y-prev.y)/(v+prev.v)
+ frames.push({x,y,v,t,q,n})
+ }
+ for(let i=0;i<=300;i++){let f=(i/300)**2;add((60+142*f)/60,H*(1-f)**2,0)}
+ for(let i=1;i<=160;i++)add((202+120*i/160)/60,0,loss*i/160)
+ add(386/60,0,loss,20*B+10)
+ let end=B<2.5?Math.acos((2-2*B)/3):2*Math.PI
+ for(let i=1;i<=800;i++){
+ let a=end*i/800,c=Math.cos(a)
+ add(386/60+Math.sin(a),1-c,loss,Math.max(0,20*(B-1)+30*c))
+ }
+}
+function draw(f){
+ $('cart').setAttribute('cx',60*f.x);$('cart').setAttribute('cy',258-60*f.y)
+ put('speed',fmt(f.v)+' m/s');put('normal',f.n===null?'Normal force on loop · —':'Normal force · '+fmt(f.n)+' N')
+ put('u','Gravity '+fmt(10*f.y)+' J');put('k','Kinetic '+fmt(f.v**2/2)+' J');put('q','Thermal '+fmt(f.q)+' J')
+ $('potential').style.width=100*f.y/H+'%';$('kinetic').style.width=5*f.v**2/H+'%'
+}
+function progress(){
+ put('score','Minimum heights found · '+best.filter((n,i)=>n===2.5+i*.5).length+' / 2')
+ put('best',best.map((n,i)=>(i?'Rough':'Smooth')+' best · '+(isFinite(n)?n.toFixed(1)+' m':'—')).join('   |   '))
+}
+function reset(){
+ cancelAnimationFrame(raf);playing=false;time=0;H=+$('h').value/10;loss=rough?5:0;B=H-loss/10;limit=2.5+loss/10
+ $('ramp').setAttribute('d','M60 '+(258-60*H)+' Q131 258 202 258 H386')
+ $('patch').style.display=rough?'':'none'
+ put('floor',rough?'2 m rough':'2 m smooth');put('surface',rough?'Only the striped 2 m patch is rough. μₖ = 0.25.':'The entire track is frictionless.')
+ put('value',H.toFixed(1)+' m');put('height','Start · '+H.toFixed(1)+' m');put('total','Total energy · '+fmt(H*10)+' J')
+ put('state','Ready. Will the cart stay on the track?');put('go','Release')
+ $('steps').innerHTML=['1 · At the top, the minimum contact force is zero.<br>mg + N = mv²/R<br>v² = gR = 10 m²/s²','2 · Find the energy needed at the top.<br>U = mg(2R) = 20 J<br>K = ½mv² = 5 J','3 · Include energy transferred by friction.<br>'+(rough?'μₖmgL = 0.25 × 1 × 10 × 2 = 5 J':'Smooth track · 0 J'),'4 · Solve for the release height.<br>mgh = 20 J + 5 J + '+loss+' J<br>h = '+(25+loss)+' J / 10 N = '+limit.toFixed(1)+' m'].map(s=>'<div>'+s+'</div>').join('')
+ record();draw(frames[0]);progress()
+}
+function tick(now){
+ time=Math.max(0,(now-origin)/2200)
+ let f=frames.find(f=>f.t>=time)
+ if(f){draw(f);raf=requestAnimationFrame(tick);return}
+ playing=false;draw(frames.at(-1));put('go','Replay')
+ if(H<limit){put('state','Contact lost before the top at '+fmt(frames.at(-1).y)+' m. The normal force fell to zero. Try a higher start.');return}
+ best[+rough]=Math.min(best[+rough],H);progress()
+ put('state',(H===limit?'Minimum found! ':'Loop complete. Try a lower start. ')+'At the top, speed was '+fmt(Math.sqrt(20*(B-2)))+' m/s and N was '+fmt(20*(B-2)-10)+' N.')
+}
+$('go').onclick=()=>{
+ if(playing){cancelAnimationFrame(raf);playing=false;put('go','Resume');return}
+ if(time>=frames.at(-1).t)reset()
+ playing=true;origin=performance.now()-2200*time;put('go','Pause');put('state','Watch the speed and normal force.');raf=requestAnimationFrame(tick)
+}
+$('reset').onclick=reset;$('h').oninput=reset
+modes.forEach((b,i)=>b.onclick=()=>{rough=!!i;modes.forEach(c=>{c.classList.toggle('selected',b===c);c.setAttribute('aria-pressed',b===c)});reset()})
+modes[0].click()
+;[...$('answers').children].forEach((b,i)=>b.onclick=()=>put('reply',['Multiply μₖ by the extra length of 2 m.','Correct. The extra 2 m costs 5 J. Raising the 1 kg cart by 0.50 m restores those 5 J.','That is the total extra height compared with a smooth track. Count only the added 2 m.'][i]))
+</script></body></html>
