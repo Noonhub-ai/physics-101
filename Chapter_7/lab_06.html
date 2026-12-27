@@ -1,5 +1,167 @@
-<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Physics 101 • Conservation of Energy</title>
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Work and Power | Chapter 7 · Physics 101</title>
+<link rel="stylesheet" href="../autumn-labs.css?v=1">
 <style>
-*{box-sizing:border-box}body{margin:0;background:#faf5ed;color:#332620;font:16px/1.55 system-ui}main{max-width:1050px;margin:auto;padding:20px}header{background:#582337;color:#fff9eb;padding:28px;border-radius:22px}small{font-weight:750;letter-spacing:1.6px;color:#ffce92}h1,h2{font-family:Georgia;margin:6px 0;line-height:1.13}h1{font-size:clamp(30px,5vw,49px)}button,select{font:inherit;color:inherit;background:white;padding:10px 14px;border:1px solid #decec1;border-radius:12px;cursor:pointer;max-width:100%}nav{display:flex;gap:7px;flex-wrap:wrap;margin:16px 0}button:hover,button.on{background:#853722;color:white}article{background:white;padding:20px;border:1px solid #ebdece;border-radius:18px;min-width:0}.grid{display:grid;grid-template-columns:1.25fr 1fr;gap:14px}svg{width:100%;display:block;background:#fff8ed;border-radius:14px;margin:16px 0;font:15px system-ui}label{display:block;margin:16px 0}input{width:100%;accent-color:#b34c22}b{color:#844123}output{float:right;font-weight:bold;color:#17645c}.answer{background:#e0f2ea;color:#15554f;font-size:19px;font-weight:bold;padding:14px;border-radius:12px;margin:12px 0}.step{padding:10px 0;border-bottom:1px solid #eee0cf}summary{cursor:pointer;font-weight:bold;color:#782939;padding:10px 0}.choice{width:100%;text-align:left;margin:4px 0}button:disabled{opacity:1;cursor:default}.good{background:#dbf1df!important;color:#165d40!important}.bad{background:#ffe3d9!important;color:#89302a!important}footer{margin:20px 0;color:#735e52;font-size:14px}@media(max-width:700px){main{padding:10px}.grid{display:block}article{margin-bottom:10px;padding:14px}nav button{font-size:14px;padding:9px}}
-</style><main><a style="color:#702e29;display:inline-block;margin-bottom:12px" href="./">← Chapter 7 laboratories</a><header><small>PHYSICS 101　 /　 CHAPTER 07</small><h1>Conservation of Energy</h1>Mechanical energy and power　·　g = 10 m/s²</header><nav id=tabs></nav><section id=app></section><footer>Dr. Najwa Al Bouzieh　·　Applied Science University　·　Figures are schematic. Calculations use unrounded values.</footer></main>
-<script src="chapter.js"></script><script>lab(11)</script></html>
+*{box-sizing:border-box}body{margin:0;font:16px/1.5 system-ui,sans-serif}main,nav{max-width:1050px;margin:auto;padding:16px}nav,.row{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}nav{font-size:14px;font-weight:700}a{text-decoration:none;font-weight:700}a:hover{text-decoration:underline}
+.lab-hero{background:#94442b;color:#fff8ed;padding:clamp(18px,3vw,30px);border-radius:20px}.lab-hero h1{color:#fff8ed!important;font-size:clamp(30px,5vw,48px);line-height:1.1;margin:8px 0}.lab-hero b{font-size:13px;letter-spacing:1.5px;color:#ffe4bd}
+.card,details{border:1px solid;border-radius:18px;margin:16px 0;padding:clamp(14px,2.4vw,24px)}h2,summary{font-size:clamp(19px,3vw,23px);line-height:1.35;margin:0;color:#71382d;font-weight:750}p{margin:9px 0}summary{cursor:pointer}button{font:inherit;font-weight:650;border-radius:11px;padding:9px 14px;min-height:44px;border:1px solid #bf9679;cursor:pointer;touch-action:manipulation}button.choice{background:#fffdf8;color:#683530}button.choice[aria-pressed=true],button.choice:hover{background:#682d32;color:white}button:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid #00746b;outline-offset:3px}
+.options{display:flex;gap:8px;flex-wrap:wrap}.options button{flex:auto}.feedback{font-weight:600;color:#4d612f;margin:10px 0 0}.feedback:empty{display:none}
+.grid{display:grid;grid-template-columns:1.65fr 1fr;gap:22px;margin-top:16px}.grid>*{min-width:0}svg{display:block;width:100%;background:#fff6e5;border:1px solid #e6ceb2;border-radius:14px;font:600 16px system-ui;fill:#51372c}.controls{padding:15px;border-radius:14px;background:#f6e9da}label{display:block;font-weight:650;margin-top:14px}output{float:right;padding:0 7px;border-radius:6px}input{display:block;width:100%;height:30px;margin:4px 0;accent-color:#94442b}.controls .options button{padding:7px;font-size:15px}
+#go{flex:1;background:#526344;border-color:#435336}.run{margin:10px 0}.read{font-variant-numeric:tabular-nums;font-weight:700}.energy{display:flex;overflow:hidden;border-radius:9px;background:#bc571f;height:14px;margin:9px 0}#potential{background:#246a69}.ug{color:#206664}.ke{color:#9a4115}.small,footer{font-size:14px;color:#674f42}.formula,.result{padding:12px;border-radius:10px;font-size:18px;font-weight:650;margin-top:12px}.mathline{border-bottom:1px solid #dcc5ac;padding:9px 0}footer{margin:22px 0}.links{margin-top:14px;gap:16px;justify-content:space-evenly}
+@media(max-width:730px){.grid{grid-template-columns:1fr;gap:12px}main,nav{padding:10px}nav{font-size:12px}.card{margin:12px 0}.row{gap:6px}.options button{font-size:14px;padding:8px}.read{font-size:14px}svg{font-size:18px}.controls{padding:12px}}
+.points button.choice.selected[aria-pressed=true],.options button.choice.selected[aria-pressed=true]{background:#682d32!important;color:#fff!important;border-color:#682d32!important}
+#go{background:#526344!important;color:white!important}#scene{font-size:17px}#label{min-height:1.5em}#dot{fill:#bf491f;stroke:#843119;stroke-width:2}.controls p{margin:14px 0}.controls button{width:100%}.result:empty{display:none}#hold{display:flex;gap:8px;align-items:center;font-weight:500}#stop{width:20px;height:20px;flex:none}.mathline{overflow-wrap:anywhere}.small{font-size:15px}.read{gap:6px}#challenge button{font-size:16px}
+.points{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:10px 0}.points button{padding:6px}.points span{display:block;font-size:14px}table{width:100%;border-collapse:collapse;text-align:center;font-variant-numeric:tabular-nums}th,td{padding:9px 3px;border-bottom:1px solid #decbb4}tr.current{background:#dce9db;font-weight:700}#scene{font-size:18px}.controls p{margin:9px 0} @media(max-width:460px){table{font-size:14px}.points button{padding:4px}} #modes{margin-top:15px}#modes button{flex:1 1 130px}#modes small{display:block;font-size:13px}#thermal{background:#775277}.heat{color:#70436f}.energy{background:#bc571f}#potential,#thermal{flex:none}.legend{display:flex;justify-content:space-between;gap:5px;text-align:center;font-size:15px}.legend strong{display:block;font-variant-numeric:tabular-nums}.legend div{flex:1}#scene{font-size:19px}.roughText{color:#983b19}.controls .options button{width:auto}.row.run button{padding:10px}.row.run{flex-wrap:wrap}#label{min-height:3em}#notes{line-height:1.6}.controls [hidden]{display:none}#modeNote{margin-bottom:0}#question{max-width:800px}#demo{margin-top:10px}@media(max-width:500px){#modes button{flex:1 1 0;padding:8px 3px;font-size:13px}#modes{gap:4px}.legend{font-size:13px}.options button{min-width:0}.row.run button{font-size:14px}} #springBar{background:#775277}#thermal{background:#986420}#stages{margin:12px 0}#stages button{padding:8px 6px;font-size:14px}.legend{flex-wrap:wrap}.legend div{min-width:65px}#label{margin:8px 0}#scene{font-size:18px}#rule{font-weight:650;margin:9px 0}#status{min-height:1.5em}#problem{max-width:760px}.controls output{font-size:15px}#readings{margin-top:10px}#summary{margin-top:8px}#energyTotal{margin-bottom:0}#units{font-size:14px}@media(max-width:400px){#stages button{font-size:13px}.controls label{font-size:15px}} #scene{font-size:17px}#modes button{flex:1 1 0}#modes{gap:8px}.readings{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}.readings div{padding:10px;border-radius:10px;background:#f5e6d4;text-align:center;font-size:14px}.readings strong{display:block;color:#6c3033;font-size:18px;font-variant-numeric:tabular-nums}.controls label{clear:both}.controls output{background:none!important}#timeline{margin:0}#label{min-height:0}#label:empty{margin:0}#clock{font-variant-numeric:tabular-nums}#explain{margin-top:15px}#go{min-width:85px}.controls button{margin-top:8px}.equations div{padding:10px 0;border-bottom:1px solid #dac5ae}.equations div:last-child{font-weight:bold;color:#325442;border:0}#challenge button{font-size:15px}#settings{margin-bottom:0}#scene text{font-family:system-ui,sans-serif} </style></head><body>
+<header><nav><a href="../">PHYSICS 101 / LABS</a><a href="./">Chapter 7</a><a href="lab_07.html">Next lab →</a></nav></header>
+<main>
+
+
+
+
+
+<div class="lab-hero"><b>CHAPTER 7 · LABORATORY 06</b><h1>Work and power</h1>How can two machines do the same work but have different power outputs?</div>
+<div class="options" id="modes"><button class="choice"><small>Example 11</small>Compare lifts</button><button class="choice"><small>Example 12</small>Motor energy</button></div>
+<section class="card"><h2>01 · Make a prediction</h2><p id="question"></p>
+<div class="options" id="predict"></div><p id="response" class="feedback" role="status"></p></section>
+<section class="card"><div class="row"><h2 id="title">02 · Compare the lifts</h2><span class="small">1 W = 1 J/s</span></div>
+<p id="intro"></p><div class="grid"><div>
+<svg id="scene" viewBox="0 0 440 268" role="img" aria-label="Two lifts"></svg>
+<div class="row run"><button id="go">▶ Start</button><button id="reset" class="choice">↺ Reset</button></div>
+<div class="row read"><span>Elapsed time</span><span id="clock"></span></div>
+<input type="range" id="timeline" min="0" max="1000" value="0" aria-label="Move through the experiment">
+<div id="readings" class="readings"><div><span id="name1"></span><strong id="read1"></strong></div><div><span id="name2"></span><strong id="read2"></strong></div></div>
+<p class="feedback" role="status" id="label"></p></div>
+<div class="controls"><strong>Adjust the experiment</strong>
+<label><span id="nameA"></span><output id="oa"></output><input type="range" id="a" step="50"></label>
+<label><span id="nameB"></span><output id="ob"></output><input type="range" id="b"></label>
+<p class="small" id="tip"></p>
+<p class="small">Playback uses a shortened or extended time scale. Drag the time slider to inspect any moment.</p>
+<button class="choice" id="restore">Restore lecture values</button></div></div></section>
+<section class="card"><h2>03 · Explain the result</h2>
+<div class="formula" id="formula"></div>
+<p id="explain"></p>
+<details id="settings"><summary>Calculate with my settings</summary><div class="equations" id="steps"></div></details>
+<details><summary>Joules, watts or kilowatt-hours?</summary>
+<p><b>Joule (J)</b> measures work or energy.</p>
+<p><b>Watt (W)</b> measures power. A 50 W machine transfers 50 joules every second.</p>
+<p><b>Kilowatt-hour (kWh)</b> measures energy. Running at 1 kW for 1 hour transfers 3,600,000 J.</p>
+<p>In the expression P = W / Δt, the letter W represents work. After a number such as 50 W, it stands for watts.</p></details>
+</section>
+<section class="card"><h2 id="example"></h2><p id="problem"></p>
+<details id="solution"><summary>Show the solution step by step</summary><div id="worked" class="equations"></div></details>
+<button id="demo" class="choice">Run the lecture example</button></section>
+<section class="card"><h2>05 · Quick check</h2><p id="check"></p>
+<div id="challenge" class="options"></div><p id="answer" class="feedback" role="status"></p></section>
+<div class="row links"><a href="lab_05.html">← Lab 5 · Springs</a><a href="practice_quiz.html">Practice quiz</a><a href="lab_07.html">Lab 7 · Motors →</a></div>
+<footer>Dr. Najwa Al Bouzieh · Applied Science University</footer></main>
+<script>
+
+
+
+
+const el=id=>document.getElementById(id),put=(id,t)=>el(id).textContent=t,attr=(id,k,v)=>el(id).setAttribute(k,v)
+function choose(id,feedback,options){
+ const buttons=[...el(id).children]
+ buttons.forEach((btn,i)=>{btn.onclick=()=>{buttons.forEach(b=>{b.classList.toggle('selected',btn===b);b.setAttribute('aria-pressed',btn===b)});put(feedback,options[i])}})
+}
+
+
+
+
+let motor=false,A,B,pos=0,running=false,frame
+const num=n=>n.toLocaleString('en-US',{maximumFractionDigits:3})
+const paint=(id,arr)=>el(id).innerHTML=arr.map(v=>'<div>'+v+'</div>').join('')
+function question(id,answers,dest,hints){
+ put(dest,'');el(id).innerHTML=answers.map(s=>'<button class="choice">'+s+'</button>').join('');choose(id,dest,hints)
+}
+function calculation(a,b){
+ return motor?['P = '+a+' W','Δt = '+b+' h × 3600 s/h = '+num(b*3600)+' s','E = P × Δt','E = '+a+' × '+num(b*3600)+' J','In kilowatt-hours, E = '+num(a/1000)+' kW × '+b+' h','E = '+num(a*b*3600)+' J = '+num(a*b/1000)+' kWh']:
+ ['Work done by each lift = '+num(a)+' J','Average power = work / time','Lift A takes '+b+' s.','Pₐ = '+a+' / '+b+' ≈ '+num(a/b)+' W','Lift B takes '+num(b/2)+' s.','Pᵦ = '+a+' / '+num(b/2)+' ≈ '+num(2*a/b)+' W','Lift B delivers twice the average power during its lift.']
+}
+function select(i){
+ motor=!!i
+ ;[...el('modes').children].forEach((btn,j)=>{btn.classList.toggle('selected',i===j);btn.setAttribute('aria-pressed',i===j)})
+ document.querySelectorAll('details').forEach(s=>s.open=false)
+ put('question',motor?'A motor draws constant power. If it runs twice as long, what happens to the energy it uses?':'Two lifts raise identical crates through the same height. Lift B takes half the time. Which lift delivers greater average power while moving?')
+ if(motor)question('predict',['It doubles','It stays the same','It halves'],'response',['Correct. The motor uses the same amount of energy every second.','The power stays constant. Energy keeps accumulating.','More time means more joules at the same power.'])
+ else question('predict',['Lift A','Lift B','Same power'],'response',['Lift A takes longer to do the same work. Compare joules per second.','Correct. Lift B does the same work in half the time.','Both do the same work. How much work does each do per second?'])
+ put('title',motor?'02 · Track energy use':'02 · Compare the lifts')
+ put('intro',motor?'The motor draws constant electrical power. Watch how much energy it uses as the clock advances.':'Both lifts start together and move at constant speeds. The animation pauses when Lift B finishes. Compare how much work each has done by then.')
+ put('nameA',motor?'Power':'Work per lift');put('nameB',motor?'Run time':'Time for A')
+ attr('a','aria-label',motor?'Power in watts':'Work per lift in joules');attr('b','aria-label',motor?'Operating time in hours':'Lift A time in seconds')
+ Object.assign(el('a'),{min:100,max:motor?1500:1200,value:motor?600:500})
+ Object.assign(el('b'),{min:motor ? 0.5 : 1,max:motor?6:30,step:motor ? 0.5 : 1,value:motor?2:10})
+ put('tip',motor?'Keep power fixed and change the run time. The orange marker shows the run time. The dotted green line shows what six hours at this power would use.':'Lift B always takes half as long as Lift A. Change the time and keep the work fixed to see how power changes.')
+ put('name1',motor?'Input power':'A · Average power');put('name2',motor?'Energy used':'B · Average power')
+ put('formula',motor?'Energy = power × time':'Average power = work ÷ time')
+ put('explain',motor?'The slope in kWh per hour gives power in kW. A steeper line means more energy is used each hour.':'Each crate gains the same gravitational potential energy. The faster lift transfers that energy in less time. Its power reading is the average over its own lifting time.')
+ put('example','04 · Example '+(11+i)+' from your slides')
+ put('problem',motor?'A 600 W motor runs for 2 hours. How much energy does it consume in joules?':'A machine does 500 J of work in 10 seconds. Find its average power. Use Lift A for this question.')
+ paint('worked',motor?calculation(600,2):['Work = 500 J','Time = 10 s','P = W / Δt','P = 500 J / 10 s','P = 50 J/s = 50 W'])
+ put('check',motor?'A 300 W motor runs for 30 minutes. How many joules does it use?':'Lift A does 500 J in 10 s. Lift B does 500 J in 5 s. What is Lift B’s average power?')
+ if(motor)question('challenge',['9,000 J','540,000 J','150 J'],'answer',['Convert minutes to seconds first.','Correct. 30 × 60 = 1800 s, so E = 300 × 1800 = 540,000 J.','150 is the energy in watt-hours. Multiply by 3600 for joules.'])
+ else question('challenge',['50 W','100 W','2,500 W'],'answer',['That is Lift A’s power. Use 5 s for Lift B.','Correct. 500 J ÷ 5 s = 100 W.','Divide work by time to calculate power.'])
+ setup()
+}
+const teal='#17655f',rust='#a24120',ink='#523229'
+function line(x,y,X,Y,c,w=2,d=''){return '<path d="M'+x+' '+y+'L'+X+' '+Y+'" stroke="'+c+'" stroke-width="'+w+'" stroke-dasharray="'+d+'"/>'}
+function text(x,y,s,c=ink,align='middle'){return '<text x="'+x+'" y="'+y+'" fill="'+c+'" text-anchor="'+align+'">'+s+'</text>'}
+function lift(x,f,c,id,t){
+ const y=167-110*f
+ let s=text(x,25,'Lift '+id+' · '+num(t)+' s',c)
+ for(let sign of [-1,1])s+=line(x+sign*62,41,x+sign*62,209,'#dfc8aa',5)
+ s+=line(x-70,41,x+70,41,ink,5)+line(x,41,x,y,c,3)+line(x-62,97,x+62,97,'#ae865e',2,'5 4')
+ s+='<g transform="translate('+x+' '+y+')"><rect x="-28" width="56" height="38" rx="4" fill="'+c+'"/>'+line(-22,5,22,33,'#ffffff99',3)+line(-22,33,22,5,'#ffffff99',3)+line(-56,40,56,40,ink,5)+'</g>'
+ return s+text(x,234,num(A*f)+' J',c)+text(x,256,f===1?'Finished':'Work done')
+}
+function graph(){
+ let s=text(16,24,'Energy (kWh)',teal,'start')+text(423,24,num(A)+' W',rust,'end')
+ const max=9
+ for(let j=0;j<=3;j++){const y=213-j*164/3;s+=line(68,y,406,y,'#e5cfaf',1.5)+text(59,y+5,num(max*j/3),ink,'end')}
+ s+=line(68,44,68,213,ink)+line(68,213,406,213,ink)
+ for(let h=0;h<=6;h++)s+=text(68+56*h,235,h)
+ const x=68+B*56,y=213-164*A*B/1000/max
+ s+=text(238,258,'Time (h)')+line(x,43,x,213,rust,2,'4 5')+line(68,213,404,213-164*6*A/1000/max,'#90b5a7',3,'6 5')
+ const px=68+(x-68)*pos,py=213+(y-213)*pos
+ return s+line(68,213,px,py,teal,4)+'<circle cx="'+px+'" cy="'+py+'" r="7" fill="'+teal+'" stroke="white" stroke-width="2"/>'
+}
+function draw(){
+ el('timeline').value=Math.round(pos*1000)
+ attr('timeline','aria-valuetext',num(pos*B)+(motor?' hours':' seconds'))
+ put('clock',num(pos*B)+' / '+B+(motor?' h':' s'))
+ el('scene').innerHTML=motor?graph():lift(110,pos,teal,'A',B)+lift(330,Math.min(1,2*pos),rust,'B',B/2)
+ attr('scene','aria-label',motor?'Motor energy '+num(A*B*pos/1000)+' kWh':'Work done by Lift A '+num(A*pos)+' J and Lift B '+num(A*Math.min(1,2*pos))+' J')
+ put('read1',num(motor?A:A/B)+' W');put('read2',motor?num(A*B*pos/1000)+' kWh':num(2*A/B)+' W')
+}
+function stop(p,msg){
+ cancelAnimationFrame(frame);running=false;pos=p;draw()
+ put('go',p===1?'▶ Replay':p===0?'▶ Start':'▶ Continue')
+ put('label',msg??(p===1?(motor?num(A*B*3600)+' J used. The input power stayed at '+A+' W.':'Both lifts did '+num(A)+' J. Lift B finished first.'):!motor&&p===.5?'Lift B has finished. Lift A has done half the work.':''))
+}
+function setup(){
+ A=+el('a').value;B=+el('b').value
+ put('oa',num(A)+(motor?' W':' J'));put('ob',B+(motor?' h':' s'))
+ paint('steps',calculation(A,B));stop(0)
+}
+function play(){
+ if(running){stop(pos,'Paused. Drag the time slider or continue.');return}
+ if(pos===1)stop(0)
+ const target=(!motor && pos<0.5) ? 0.5 : 1
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches){stop(target);return}
+ const initial=pos,begin=performance.now()
+ running=true;put('go','Ⅱ Pause');put('label','')
+ function tick(now){
+  pos=Math.min(target,initial+Math.max(0,now-begin)/6000)
+  if(pos>=target){stop(target);return}
+  draw();frame=requestAnimationFrame(tick)
+ }
+ frame=requestAnimationFrame(tick)
+}
+;[...el('modes').children].forEach((b,i)=>b.onclick=()=>select(i))
+el('timeline').oninput=()=>stop(+el('timeline').value/1000)
+el('a').oninput=el('b').oninput=setup
+el('go').onclick=play;el('reset').onclick=()=>stop(0);el('restore').onclick=()=>select(+motor)
+el('demo').onclick=()=>{select(+motor);el('scene').scrollIntoView({block:'center'});play()}
+select(0)
+</script></body></html>
